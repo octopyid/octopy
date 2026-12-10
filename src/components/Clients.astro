@@ -48,8 +48,16 @@ const clients = [
     name: "STAI Muhajirin",
     tag: "Islamic college",
     desc: "Built the campus landing page end to end and the PMB Online admission system.",
-    href: "https://staimuhajirin.ac.id/",
-    label: "staimuhajirin.ac.id",
+    links: [
+      {
+        href: "https://staimuhajirin.ac.id/",
+        label: "staimuhajirin.ac.id",
+      },
+      {
+        href: "https://spmb.staimuhajirin.ac.id/",
+        label: "spmb.staimuhajirin.ac.id",
+      },
+    ],
   },
 ];
 ---
@@ -99,15 +107,19 @@ const clients = [
               </div>
             </div>
             <p class="mt-5 flex-1 leading-relaxed text-ink-soft">{c.desc}</p>
-            {c.href ? (
-              <a
-                href={c.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="mt-6 inline-flex items-center gap-1.5 font-mono text-[13px] break-all text-ink underline decoration-marker/50 decoration-2 underline-offset-4 transition-colors hover:text-marker"
-              >
-                {c.label} <i class="ph ph-arrow-up-right shrink-0" />
-              </a>
+            {c.links || c.href ? (
+              <div class="mt-6 flex flex-col items-start gap-2">
+                {(c.links ?? [{ href: c.href, label: c.label }]).map((link) => (
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 font-mono text-[13px] break-all text-ink underline decoration-marker/50 decoration-2 underline-offset-4 transition-colors hover:text-marker"
+                  >
+                    {link.label} <i class="ph ph-arrow-up-right shrink-0" />
+                  </a>
+                ))}
+              </div>
             ) : (
               c.note && (
                 <span class="mt-6 inline-flex font-mono text-[13px] text-ink-faint">
