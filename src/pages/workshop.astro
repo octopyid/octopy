@@ -17,6 +17,15 @@ const boxes = [
   },
   {
     n: "002",
+    title: "Mobiq (working name)",
+    tag: "In development",
+    tagColor: "text-pen",
+    desc: "Fleet management for small car and motorbike rental businesses — who has which unit, when it comes back, what it earns, and when tax or service falls due. Android app, private for now; the UI is built and the backend is next.",
+    tags: ["Android", "Flutter", "Fleet"],
+    links: [],
+  },
+  {
+    n: "003",
     title: "Tako",
     tag: "Lab",
     tagColor: "text-pen",
@@ -25,7 +34,7 @@ const boxes = [
     links: [{ label: "gettako.dev", href: "https://gettako.dev" }],
   },
   {
-    n: "003",
+    n: "004",
     title: "laravel-impersonate",
     repo: "octopyid/laravel-impersonate",
     tag: "Open source",
@@ -35,7 +44,7 @@ const boxes = [
     links: [{ label: "GitHub", href: "https://github.com/octopyid/laravel-impersonate" }],
   },
   {
-    n: "004",
+    n: "005",
     title: "rune",
     repo: "octopyid/rune",
     tag: "Open source",
@@ -45,7 +54,7 @@ const boxes = [
     links: [{ label: "GitHub", href: "https://github.com/octopyid/rune" }],
   },
   {
-    n: "005",
+    n: "006",
     title: "filament-palette",
     repo: "octopyid/filament-palette",
     tag: "Open source",
@@ -55,7 +64,7 @@ const boxes = [
     links: [{ label: "GitHub", href: "https://github.com/octopyid/filament-palette" }],
   },
   {
-    n: "006",
+    n: "007",
     title: "filament-tabify",
     repo: "octopyid/filament-tabify",
     tag: "Open source",
@@ -65,7 +74,7 @@ const boxes = [
     links: [{ label: "GitHub", href: "https://github.com/octopyid/filament-tabify" }],
   },
   {
-    n: "007",
+    n: "008",
     title: "laravel-inotify",
     repo: "octopyid/laravel-inotify",
     tag: "Open source",
@@ -75,7 +84,7 @@ const boxes = [
     links: [{ label: "GitHub", href: "https://github.com/octopyid/laravel-inotify" }],
   },
   {
-    n: "008",
+    n: "009",
     title: "OctopyFramework",
     repo: "octopyid/OctopyFramework",
     tag: "Open source",
@@ -147,6 +156,9 @@ const boxes = [
                 ))}
               </div>
               <div class="mt-6 flex flex-wrap gap-5 border-t border-dashed border-ink/15 pt-5 font-mono text-sm">
+                {box.links.length === 0 && (
+                  <span class="text-ink-faint">Private &mdash; not public yet</span>
+                )}
                 {box.links.map((l) => (
                   <a
                     href={l.href}
