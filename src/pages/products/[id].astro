@@ -1,0 +1,94 @@
+---
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Gallery from "../../components/Gallery.astro";
+import StatusDot from "../../components/StatusDot.astro";
+import { repos } from "../../data/repos";
+
+export async function getStaticPaths() {
+  const products = await getCollection("products");
+  return products.map((product) => ({ params: { id: product.id }, props: { product } }));
+}
+
+interface Props {
+  product: CollectionEntry<"products">;
+}
+
+const { product } = Astro.props;
+const { data } = product;
+const { Content } = await render(product);
+const source = data.source ? repos.find((repo) => repo.slug === data.source) : undefined;
+const hasBody = Boolean(product.body?.trim());
+---
+<Base title={data.name} description={data.summary}>
+  <section class="border-b border-line">
+    <div class="container-page pt-14 pb-16 lg:pt-20 lg:pb-20">
+      <a href="/products" class="text-[15px] text-muted hover:text-ink">← All products</a>
+      <div class="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-end">
+        <div>
+          <StatusDot status={data.status} label={data.statusLabel} />
+          <h1 class="mt-5 text-[56px] leading-none tracking-[-0.02em] lg:text-[80px]">{data.name}</h1>
+          <p class="mt-5 font-serif text-2xl leading-snug lg:text-3xl">{data.tagline}</p>
+          <p class="mt-5 max-w-xl text-[17px] leading-relaxed text-muted">{data.summary}</p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            {data.website && (
+              <a href={data.website} class="inline-flex h-12 items-center rounded-full bg-accent px-6 font-medium text-on-accent hover:bg-ink hover:text-paper">
+                Visit {new URL(data.website).host}
+              </a>
+            )}
+            {source && (
+              <a href={`/open-source/${source.slug}`} class="inline-flex h-12 items-center rounded-full border border-line px-6 font-medium hover:border-ink">
+                Read the source README
+              </a>
+            )}
+          </div>
+        </div>
+        {data.facts.length > 0 && (
+          <dl class="divide-y divide-line rounded-2xl border border-line">
+            {data.facts.map((fact) => (
+              <div class="flex items-baseline justify-between gap-6 px-6 py-4">
+                <dt class="label">{fact.label}</dt>
+                <dd class="text-right text-[15px]">{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+      </div>
+    </div>
+  </section>
+
+  {data.gallery.length > 0 && (
+    <section class="border-b border-line bg-surface" aria-labelledby="gallery">
+      <div class="container-page py-16 lg:py-20">
+        <h2 id="gallery" class="label">Screenshots</h2>
+        <div class="mt-8">
+          <Gallery shots={data.gallery} />
+        </div>
+      </div>
+    </section>
+  )}
+
+  {data.features.length > 0 && (
+    <section aria-labelledby="features">
+      <div class="container-page grid gap-10 py-16 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:py-24">
+        <div>
+          <p class="label">What it does</p>
+          <h2 id="features" class="mt-4 text-4xl leading-tight lg:text-5xl">{data.name}, in short.</h2>
+          {hasBody && (
+            <div class="prose-octopy mt-6 max-w-md text-[16px] text-muted">
+              <Content />
+            </div>
+          )}
+        </div>
+        <ol class="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
+          {data.features.map((feature) => (
+            <li class="bg-paper p-6">
+              <h3 class="text-xl">{feature.title}</h3>
+              <p class="mt-2 text-[15px] leading-relaxed text-muted">{feature.body}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )}
+</Base>

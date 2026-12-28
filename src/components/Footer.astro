@@ -1,0 +1,22 @@
+---
+import { site } from "../data/site";
+
+const year = new Date().getFullYear();
+const links = [
+  { label: "Blog", href: "/blog" },
+  { label: "RSS", href: "/rss.xml" },
+  { label: "GitHub", href: site.github },
+  { label: "LinkedIn", href: site.linkedin },
+  { label: "Email", href: `mailto:${site.email}` },
+];
+---
+<footer class="border-t border-line bg-surface">
+  <div class="container-page flex flex-col gap-4 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+    <p>© {year} Octopy</p>
+    <ul class="flex flex-wrap gap-x-6 gap-y-2">
+      {links.map((link) => (
+        <li><a class="hover:text-ink" href={link.href}>{link.label}</a></li>
+      ))}
+    </ul>
+  </div>
+</footer>

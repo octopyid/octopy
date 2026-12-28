@@ -1,22 +1,266 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import Bench from "../components/Bench.astro";
-import ProofStrip from "../components/ProofStrip.astro";
-import OnTheBench from "../components/OnTheBench.astro";
-import Toolbox from "../components/Toolbox.astro";
-import Services from "../components/Services.astro";
-import Clients from "../components/Clients.astro";
-import Craftsperson from "../components/Craftsperson.astro";
-import WorkOrder from "../components/WorkOrder.astro";
----
+import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import Logo from "../components/Logo.astro";
+import Stars from "../components/Stars.astro";
+import StatusDot from "../components/StatusDot.astro";
+import { clients } from "../data/clients";
+import { repos } from "../data/repos";
+import { site } from "../data/site";
+import { getRepoMeta } from "../lib/readme";
+import { getPosts, slugOf, formatDate } from "../lib/blog";
+import founderPhoto from "../assets/people/supian.webp";
 
-<BaseLayout>
-  <Bench />
-  <ProofStrip />
-  <OnTheBench />
-  <Toolbox />
-  <Services />
-  <Clients />
-  <Craftsperson />
-  <WorkOrder />
-</BaseLayout>
+const products = (await getCollection("products")).sort((a, b) => a.data.order - b.data.order);
+const openSource = await Promise.all(repos.slice(0, 5).map(async (repo) => ({ repo, meta: await getRepoMeta(repo) })));
+const starsAsOf = openSource.find((entry) => entry.meta.starsAsOf)?.meta.starsAsOf;
+const posts = (await getPosts()).slice(0, 3);
+const byName = (name: string) => clients.find((client) => client.name === name)!;
+---
+<Base>
+  <!-- Hero -->
+  <section class="relative overflow-hidden border-b border-line">
+    <div class="pointer-events-none absolute -top-10 -right-48 hidden size-[520px] text-mist sm:block dark:opacity-60 lg:-top-16 lg:-right-16 lg:size-[560px] print:hidden">
+      <Logo variant="mark" mono decorative class="size-full" />
+    </div>
+    <div class="container-page relative pt-20 pb-20 lg:pt-32 lg:pb-28">
+      <p class="label">Octopy · Software studio, Indonesia</p>
+      <h1 class="mt-6 max-w-[15ch] text-[48px] leading-[1.02] tracking-[-0.02em] sm:text-[64px] lg:text-[88px]">Software that public institutions can depend on.</h1>
+      <div class="mt-10 grid gap-8 border-t border-line pt-8 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:items-end">
+        <p class="max-w-xl text-[18px] leading-relaxed text-muted">We design, build and run web systems for regency offices, a water utility, a college and a zakat agency, from the proposal to the server it runs on.</p>
+        <div class="flex flex-wrap gap-3 md:justify-end">
+          <a href="#contact" class="inline-flex h-12 items-center rounded-full bg-accent px-6 font-medium text-on-accent hover:bg-ink hover:text-paper">Request a meeting</a>
+          <a href="#cases" class="inline-flex h-12 items-center rounded-full border border-line px-6 font-medium hover:border-ink">See our work</a>
+        </div>
+      </div>
+      <div class="mt-14 border-t border-line pt-6">
+        <p class="label">Trusted by</p>
+        <ul class="mt-4 flex flex-wrap gap-x-8 gap-y-3 font-serif text-[19px] text-ink/80 lg:text-[21px]">
+          {clients.map((client) => <li>{client.name}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="container-page py-20 lg:py-28">
+    <div class="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
+      <div>
+        <p class="label">What we do</p>
+        <h2 class="mt-4 text-4xl leading-tight lg:text-5xl">One studio from the proposal to the server.</h2>
+      </div>
+      <ol class="divide-y divide-line border-y border-line">
+        <li class="grid gap-2 py-7 sm:grid-cols-[4rem_minmax(0,1fr)]">
+          <span class="font-serif text-3xl text-accent">01</span>
+          <div>
+            <h3 class="text-2xl">Build</h3>
+            <p class="mt-2 text-[16px] leading-relaxed text-muted">Web systems in Laravel and Go, with Android apps where the field needs them: procurement, admissions, academic records, customer services.</p>
+          </div>
+        </li>
+        <li class="grid gap-2 py-7 sm:grid-cols-[4rem_minmax(0,1fr)]">
+          <span class="font-serif text-3xl text-accent">02</span>
+          <div>
+            <h3 class="text-2xl">Run</h3>
+            <p class="mt-2 text-[16px] leading-relaxed text-muted">Linux servers with a firewall, mail, queues and backups, set up and hardened by the same studio that wrote the application.</p>
+          </div>
+        </li>
+        <li class="grid gap-2 py-7 sm:grid-cols-[4rem_minmax(0,1fr)]">
+          <span class="font-serif text-3xl text-accent">03</span>
+          <div>
+            <h3 class="text-2xl">Paperwork</h3>
+            <p class="mt-2 text-[16px] leading-relaxed text-muted">Every engagement runs on formal documents: a proposal before work starts, an SPK to begin, a BAST at handover, and formal documentation of the system.</p>
+            <ul class="mt-4 flex flex-wrap gap-2 text-[13px] font-medium">
+              {["Proposal", "SPK", "BAST", "Documentation"].map((doc) => <li class="rounded-full border border-line px-3 py-1">{doc}</li>)}
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Featured work -->
+  <section id="cases" class="border-t border-line bg-surface">
+    <div class="container-page py-20 lg:py-28">
+      <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div><p class="label">Featured work</p><h2 class="mt-4 text-4xl leading-tight lg:text-5xl">Three systems in daily use.</h2></div>
+        <p class="max-w-sm text-[16px] leading-relaxed text-muted">The projects we would show a new client first. The full list of clients follows below.</p>
+      </div>
+
+      <div class="mt-12 space-y-5">
+        <article class="grid overflow-hidden rounded-2xl border border-line bg-paper lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+          <div class="p-7 lg:p-10">
+            <p class="label">01 · Procurement · <span class="whitespace-nowrap">2021–now</span></p>
+            <h3 class="mt-4 text-3xl leading-tight lg:text-4xl">SIOPEN for two regency procurement units</h3>
+            <p class="mt-4 text-[17px] leading-relaxed text-muted">A procurement marketplace where government agencies order from registered merchants. It started with the procurement unit (UKPBJ) of Kabupaten Hulu Sungai Selatan in 2021, and Kabupaten Balangan joined in 2023, each on its own server.</p>
+          </div>
+          <dl class="divide-y divide-line border-t border-line lg:border-t-0 lg:border-l">
+            <div class="px-7 py-5">
+              <dt class="label">Clients</dt>
+              <dd class="mt-2 space-y-1 text-[15px]">
+                {["UKPBJ Kab. Hulu Sungai Selatan", "UKPBJ Kab. Balangan"].map((name) => (
+                  <a class="block hover:text-accent" href={byName(name).url}>{name}</a>
+                ))}
+              </dd>
+            </div>
+            <div class="px-7 py-5"><dt class="label">We built</dt><dd class="mt-2 text-[15px]">Web marketplace, Android app for merchants and agencies</dd></div>
+            <div class="px-7 py-5"><dt class="label">Stack</dt><dd class="mt-2 text-[15px]">Laravel, Filament, Android</dd></div>
+          </dl>
+        </article>
+        <div class="grid gap-5 md:grid-cols-2">
+          <article class="flex flex-col rounded-2xl border border-line bg-paper p-7 lg:p-9">
+            <p class="label">02 · Water utility · <span class="whitespace-nowrap">2022–23</span></p>
+            <h3 class="mt-4 text-3xl leading-tight"><a class="hover:text-accent" href={byName("PDAM Intan Banjar").url}>PDAM Intan Banjar</a></h3>
+            <p class="mt-4 text-[16px] leading-relaxed text-muted">The backend behind the customer app for bill payments, new connections and complaints, and the servers, mail and hardening under it.</p>
+            <p class="mt-auto pt-6 text-[14px] text-muted"><span class="text-ink">We built:</span> API backend, server setup, mail</p>
+          </article>
+          <article class="flex flex-col rounded-2xl border border-line bg-paper p-7 lg:p-9">
+            <p class="label">03 · Higher education · 2026</p>
+            <h3 class="mt-4 text-3xl leading-tight"><a class="hover:text-accent" href={byName("STAI Muhajirin").url}>STAI Muhajirin</a></h3>
+            <p class="mt-4 text-[16px] leading-relaxed text-muted">The college website, online student admissions and the academic information system, running on the college’s own server.</p>
+            <p class="mt-auto pt-6 text-[14px] text-muted"><span class="text-ink">We built:</span> campus site, PMB Online, SIAKAD</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Clients -->
+  <section id="clients" class="border-t border-line">
+    <div class="container-page py-20 lg:py-28">
+      <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div><p class="label">Clients</p><h2 class="mt-4 text-4xl leading-tight lg:text-5xl">Government, utilities, education and business.</h2></div>
+        <p class="max-w-sm text-[16px] leading-relaxed text-muted">Every client we can name. Private clients with internal systems are left out.</p>
+      </div>
+      <ul class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {clients.map((client) => (
+          <li class="flex flex-col rounded-2xl border border-line bg-paper p-6">
+            <p class="flex items-baseline justify-between gap-3"><span class="label">{client.sector}</span><span class="shrink-0 text-[13px] whitespace-nowrap text-muted">{client.years}</span></p>
+            <h3 class="mt-4 text-[22px] leading-snug">
+              {client.url ? <a class="hover:text-accent" href={client.url}>{client.name}</a> : client.name}
+            </h3>
+            <p class="mt-auto pt-5 text-[14px] leading-snug text-muted">{client.work}</p>
+          </li>
+        ))}
+        <li class="print:hidden">
+          <a href="#contact" class="flex h-full min-h-[148px] flex-col justify-between rounded-2xl border border-dashed border-accent/50 p-6 text-accent hover:border-accent hover:bg-mist">
+            <span class="label text-accent">Next</span>
+            <span class="font-serif text-[22px] leading-snug">Your institution</span>
+            <span class="text-[14px]">Request a meeting</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Open source -->
+  <section id="open-source" class="border-t border-line bg-surface">
+    <div class="container-page grid gap-10 py-20 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:py-28">
+      <div>
+        <p class="label">Open source</p>
+        <h2 class="mt-4 text-4xl leading-tight lg:text-5xl">Code anyone can read.</h2>
+        <p class="mt-5 max-w-sm text-[16px] leading-relaxed text-muted">Laravel and Filament packages and the open parts of our products, maintained in public. Before you hire us, your technical team can read how we write.</p>
+        <a class="mt-6 inline-flex text-[15px] font-medium text-accent underline underline-offset-4 hover:text-ink" href="/open-source">All open source</a>
+      </div>
+      <div>
+        <ul class="divide-y divide-line border-y border-line">
+          {openSource.map(({ repo, meta }, index) => (
+            <li>
+              <a href={`/open-source/${repo.slug}`} class="group flex items-center justify-between gap-4 py-4">
+                <div class="min-w-0">
+                  <p class="truncate text-[17px] font-medium group-hover:text-accent">{repo.title}</p>
+                  <p class="text-[14px] text-muted">{repo.summary}</p>
+                </div>
+                <Stars meta={meta} class={index === 0 ? "text-accent" : undefined} />
+              </a>
+            </li>
+          ))}
+        </ul>
+        {starsAsOf && <p class="mt-3 text-[13px] text-muted">GitHub stars as of {starsAsOf}.</p>}
+      </div>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section id="products" class="border-t border-line">
+    <div class="container-page py-20 lg:py-28">
+      <div class="grid gap-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-end">
+        <div><p class="label">Our own products</p><h2 class="mt-4 text-4xl leading-tight lg:text-5xl">We run what we build.</h2></div>
+        <p class="max-w-lg text-[16px] leading-relaxed text-muted lg:justify-self-end">Our own production services run on Tako, and what we learn from these products goes into client systems.</p>
+      </div>
+      <div class="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+        {products.map((product) => (
+          <a href={`/products/${product.id}`} class="group flex flex-col bg-paper p-6 hover:bg-mist">
+            <StatusDot status={product.data.status} label={product.data.statusLabel} />
+            <span class:list={["mt-6 font-serif text-3xl", product.data.status === "soon" && "text-muted"]}>{product.data.name}</span>
+            <span class="mt-2 text-[15px] leading-relaxed text-muted">{product.data.tagline}</span>
+            <span class="mt-auto pt-6 text-[14px] text-muted group-hover:text-ink">
+              {product.data.website ? new URL(product.data.website).host : `${product.data.name} details`}
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Founder -->
+  <section id="team" class="border-t border-line bg-surface">
+    <div class="container-page grid gap-10 py-20 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-center lg:py-28">
+      <div>
+        <p class="label">Founder</p>
+        <h2 class="mt-4 text-4xl leading-tight lg:text-5xl">One person from the proposal to the handover.</h2>
+        <p class="mt-5 max-w-sm text-[16px] leading-relaxed text-muted">No account managers in between. The person who writes your proposal is the person who builds your system and runs its servers.</p>
+      </div>
+      <article class="grid gap-6 rounded-2xl border border-line bg-paper p-6 sm:grid-cols-[200px_minmax(0,1fr)] sm:items-center sm:p-8">
+        <Image src={founderPhoto} alt="Supian M." widths={[200, 400]} sizes="200px" class="size-28 rounded-xl object-cover sm:size-[200px]" />
+        <div>
+          <h3 class="text-3xl">Supian M.</h3>
+          <p class="text-[15px] text-accent">Founder</p>
+          <p class="mt-3 text-[16px] leading-relaxed text-muted">Laravel and Go backends, hardened Linux servers and the open-source packages. Writes the proposals and the documentation, too.</p>
+          <p class="mt-5 flex flex-wrap gap-x-5 gap-y-1 text-[15px]">
+            <a class="text-accent underline underline-offset-4 hover:text-ink" href={site.github}>GitHub</a>
+            <a class="text-accent underline underline-offset-4 hover:text-ink" href={site.linkedin}>LinkedIn</a>
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Blog -->
+  {posts.length > 0 && (
+    <section id="writing" class="border-t border-line">
+      <div class="container-page py-20 lg:py-28">
+        <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div><p class="label">From the blog</p><h2 class="mt-4 text-4xl leading-tight lg:text-5xl">What we write down.</h2></div>
+          <a href="/blog" class="text-[15px] font-medium text-accent underline underline-offset-4 hover:text-ink">All posts</a>
+        </div>
+        <ul class="mt-12 grid gap-5 md:grid-cols-3">
+          {posts.map((post) => (
+            <li>
+              <a href={`/blog/${slugOf(post)}`} class="group flex h-full flex-col rounded-2xl border border-line p-6 hover:border-ink lg:p-7">
+                <time class="text-[14px] text-muted" datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+                <span class="mt-4 font-serif text-2xl leading-snug group-hover:text-accent">{post.data.title}</span>
+                {post.data.description && <span class="mt-3 line-clamp-3 text-[15px] leading-relaxed text-muted">{post.data.description}</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <!-- Contact -->
+  <section id="contact" class="border-t border-line">
+    <div class="container-page py-20 text-center lg:py-32">
+      <Logo variant="mark" class="mx-auto size-16 text-ink" />
+      <h2 class="mx-auto mt-8 max-w-[18ch] text-4xl leading-tight sm:text-5xl lg:text-6xl">Tell us about the system your office needs.</h2>
+      <p class="mx-auto mt-5 max-w-lg text-[17px] leading-relaxed text-muted">Send a few lines about what it should do, who will use it and when you need it. Every engagement starts with a proposal and closes with a BAST.</p>
+      <a href={`mailto:${site.email}?subject=Project%20inquiry`} class="mt-8 inline-block font-serif text-3xl break-all text-accent underline decoration-1 underline-offset-8 hover:text-ink sm:text-4xl">{site.email}</a>
+      <p class="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-2 text-[15px] text-muted">
+        <a class="hover:text-ink" href={site.whatsapp}>WhatsApp</a>
+        <a class="hover:text-ink" href={site.linkedin}>LinkedIn</a>
+        <a class="hover:text-ink" href={site.github}>GitHub</a>
+      </p>
+    </div>
+  </section>
+</Base>

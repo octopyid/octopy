@@ -1,0 +1,60 @@
+---
+import Base from "../../layouts/Base.astro";
+import Stars from "../../components/Stars.astro";
+import { repos, type Repo } from "../../data/repos";
+import { getReadme, getRepoMeta } from "../../lib/readme";
+
+export function getStaticPaths() {
+  return repos.map((repo) => ({ params: { slug: repo.slug }, props: { repo } }));
+}
+
+interface Props {
+  repo: Repo;
+}
+
+const { repo } = Astro.props;
+const [meta, readme] = await Promise.all([getRepoMeta(repo), getReadme(repo)]);
+const githubUrl = `https://github.com/${repo.repo}`;
+---
+<Base title={repo.title} description={meta.description ?? repo.summary}>
+  <section class="border-b border-line">
+    <div class="container-page pt-14 pb-12 lg:pt-20">
+      <a href="/open-source" class="text-[15px] text-muted hover:text-ink">← All open source</a>
+      <div class="mt-10 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+        <div class="min-w-0">
+          <p class="label">{repo.repo.split("/")[0]} · {repo.kind}</p>
+          <h1 class="mt-4 text-5xl leading-tight break-words lg:text-6xl">{repo.title}</h1>
+          <p class="mt-4 max-w-xl text-[17px] leading-relaxed text-muted">{repo.summary}</p>
+        </div>
+        <div class="flex shrink-0 flex-col gap-4 md:items-end">
+          <dl class="flex flex-wrap gap-x-8 gap-y-3 text-[15px]">
+            {meta.stars !== undefined && (
+              <div><dt class="label">Stars</dt><dd class="mt-1"><Stars meta={meta} /></dd></div>
+            )}
+            {meta.license && <div><dt class="label">License</dt><dd class="mt-2">{meta.license}</dd></div>}
+            {meta.language && <div><dt class="label">Language</dt><dd class="mt-2">{meta.language}</dd></div>}
+          </dl>
+          <div class="flex flex-wrap gap-3">
+            {repo.product && (
+              <a href={`/products/${repo.product}`} class="inline-flex h-11 items-center rounded-full border border-line px-5 text-[15px] font-medium hover:border-ink">Product page</a>
+            )}
+            <a href={githubUrl} class="inline-flex h-11 items-center rounded-full bg-accent px-5 text-[15px] font-medium text-on-accent hover:bg-ink hover:text-paper">View on GitHub</a>
+          </div>
+        </div>
+      </div>
+      {meta.starsAsOf && <p class="mt-6 text-[13px] text-muted">Stars as of {meta.starsAsOf}.</p>}
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-[860px] px-5 py-14 md:px-8 lg:py-20">
+    <p class="label">README.md</p>
+    {readme.ok ? (
+      <div class="prose-octopy mt-6" set:html={readme.html} />
+    ) : (
+      <div class="mt-6 rounded-2xl border border-dashed border-line p-8">
+        <p class="text-[17px]">The README could not be loaded.</p>
+        <p class="mt-2 text-[15px] text-muted">{readme.reason} It is still on <a class="text-accent underline underline-offset-4" href={githubUrl}>GitHub</a>.</p>
+      </div>
+    )}
+  </section>
+</Base>

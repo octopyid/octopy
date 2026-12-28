@@ -1,0 +1,47 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+
+type Shot = CollectionEntry<"products">["data"]["gallery"][number];
+interface Props {
+  shots: Shot[];
+}
+const { shots } = Astro.props;
+const phones = shots.every((shot) => shot.kind === "phone");
+---
+<ul class:list={["grid gap-6", phones ? "grid-cols-2 sm:grid-cols-3" : "md:grid-cols-2"]}>
+  {shots.map((shot, index) => (
+    <li class:list={[!phones && index === 0 && "md:col-span-2"]}>
+      <figure>
+        {shot.image ? (
+          <div class:list={["overflow-hidden", phones ? "mx-auto max-w-[240px]" : "rounded-xl border border-line bg-surface"]}>
+            <Image
+              src={shot.image}
+              alt={shot.alt}
+              widths={phones ? [240, 480] : [800, 1200, 2000]}
+              sizes={phones ? "240px" : "(min-width: 1200px) 1136px, 100vw"}
+              class:list={["h-auto w-full", shot.dark && "only-light"]}
+              loading={index === 0 ? "eager" : "lazy"}
+            />
+            {shot.dark && (
+              <Image
+                src={shot.dark}
+                alt={shot.alt}
+                widths={phones ? [240, 480] : [800, 1200, 2000]}
+                sizes={phones ? "240px" : "(min-width: 1200px) 1136px, 100vw"}
+                class="only-dark h-auto w-full"
+                loading="lazy"
+              />
+            )}
+          </div>
+        ) : (
+          // An empty slot until the screenshot exists; add `image:` in the product file.
+          <div class:list={["grid place-items-center rounded-xl border border-dashed border-line bg-surface p-6 text-center text-[14px] text-muted", phones ? "aspect-[9/19]" : "aspect-[16/10]"]}>
+            Screenshot to come: {shot.alt}
+          </div>
+        )}
+        {shot.caption && <figcaption class:list={["mt-3 text-[14px] text-muted", phones && "text-center"]}>{shot.caption}</figcaption>}
+      </figure>
+    </li>
+  ))}
+</ul>

@@ -1,0 +1,61 @@
+---
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import { getPosts, slugOf, readTime, formatDate, type Post } from "../../lib/blog";
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, index) => ({
+    params: { slug: slugOf(post) },
+    props: { post, newer: posts[index - 1], older: posts[index + 1] },
+  }));
+}
+
+interface Props {
+  post: Post;
+  newer?: Post;
+  older?: Post;
+}
+
+const { post, newer, older } = Astro.props;
+const { Content } = await render(post);
+---
+<Base title={post.data.title} description={post.data.description} article={{ published: post.data.date, updated: post.data.updated }}>
+  <article class="mx-auto max-w-[760px] px-5 pt-14 pb-20 md:px-8 lg:pt-20">
+    <a href="/blog" class="text-[15px] text-muted hover:text-ink">← All posts</a>
+    <p class="mt-10 text-[14px] text-muted">
+      <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+      <span aria-hidden="true"> · </span>{readTime(post)} min read
+      {post.data.updated && <span> · Updated {formatDate(post.data.updated)}</span>}
+    </p>
+    <h1 class="mt-4 text-[40px] leading-[1.08] tracking-[-0.015em] sm:text-5xl lg:text-[56px]">{post.data.title}</h1>
+    {post.data.description && <p class="mt-5 text-[19px] leading-relaxed text-muted">{post.data.description}</p>}
+    {post.data.tags.length > 0 && (
+      <ul class="mt-6 flex flex-wrap gap-2 text-[13px]">
+        {post.data.tags.map((tag) => <li class="rounded-full border border-line px-3 py-1 text-muted">{tag}</li>)}
+      </ul>
+    )}
+    <div class="prose-octopy mt-12 border-t border-line pt-10">
+      <Content />
+    </div>
+  </article>
+
+  {(newer || older) && (
+    <nav class="border-t border-line bg-surface" aria-label="More posts">
+      <div class="mx-auto grid max-w-[760px] gap-6 px-5 py-10 sm:grid-cols-2 md:px-8">
+        {older ? (
+          <a href={`/blog/${slugOf(older)}`} class="group">
+            <span class="label">Older</span>
+            <span class="mt-2 block font-serif text-2xl leading-snug group-hover:text-accent">{older.data.title}</span>
+          </a>
+        ) : <span />}
+        {newer && (
+          <a href={`/blog/${slugOf(newer)}`} class="group sm:text-right">
+            <span class="label">Newer</span>
+            <span class="mt-2 block font-serif text-2xl leading-snug group-hover:text-accent">{newer.data.title}</span>
+          </a>
+        )}
+      </div>
+    </nav>
+  )}
+</Base>

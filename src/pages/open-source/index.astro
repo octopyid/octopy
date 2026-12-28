@@ -1,0 +1,37 @@
+---
+import Base from "../../layouts/Base.astro";
+import Stars from "../../components/Stars.astro";
+import { repos } from "../../data/repos";
+import { getRepoMeta } from "../../lib/readme";
+import { site } from "../../data/site";
+
+const entries = await Promise.all(repos.map(async (repo) => ({ repo, meta: await getRepoMeta(repo) })));
+const asOf = entries.find((entry) => entry.meta.starsAsOf)?.meta.starsAsOf;
+---
+<Base title="Open source" description="Laravel and Filament packages, Go tools and the open parts of Octopy's products.">
+  <section class="container-page grid gap-10 pt-16 pb-24 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:pt-24">
+    <div>
+      <p class="label">Open source</p>
+      <h1 class="mt-4 text-5xl leading-tight lg:text-6xl">Code anyone can read.</h1>
+      <p class="mt-5 max-w-sm text-[17px] leading-relaxed text-muted">Laravel and Filament packages, Go tools and the open parts of our products. Before you hire us, your technical team can read how we write.</p>
+      <a class="mt-6 inline-flex text-[15px] font-medium text-accent underline underline-offset-4 hover:text-ink" href={site.github}>github.com/supianidz</a>
+    </div>
+    <div>
+      <ul class="divide-y divide-line border-y border-line">
+        {entries.map(({ repo, meta }) => (
+          <li>
+            <a href={`/open-source/${repo.slug}`} class="group flex items-center justify-between gap-4 py-5">
+              <div class="min-w-0">
+                <p class="text-[13px] text-muted">{repo.repo.split("/")[0]} · {repo.kind}</p>
+                <p class="mt-1 truncate text-[18px] font-medium group-hover:text-accent">{repo.title}</p>
+                <p class="text-[15px] text-muted">{repo.summary}</p>
+              </div>
+              <Stars meta={meta} />
+            </a>
+          </li>
+        ))}
+      </ul>
+      {asOf && <p class="mt-3 text-[13px] text-muted">GitHub stars as of {asOf}.</p>}
+    </div>
+  </section>
+</Base>

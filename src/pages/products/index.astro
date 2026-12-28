@@ -1,0 +1,27 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import StatusDot from "../../components/StatusDot.astro";
+
+const products = (await getCollection("products")).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Products" description="Poka, Tako, Fugu and Mobiq: the products Octopy builds and runs itself.">
+  <section class="container-page pt-16 pb-24 lg:pt-24">
+    <div class="border-b border-line pb-10">
+      <p class="label">Our own products</p>
+      <h1 class="mt-4 max-w-[18ch] text-5xl leading-tight lg:text-6xl">We run what we build.</h1>
+      <p class="mt-5 max-w-xl text-[17px] leading-relaxed text-muted">Our own production services run on Tako, and what we learn from these products goes into client systems.</p>
+    </div>
+    <div class="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
+      {products.map((product) => (
+        <a href={`/products/${product.id}`} class="group flex flex-col bg-paper p-7 hover:bg-mist lg:p-9">
+          <StatusDot status={product.data.status} label={product.data.statusLabel} />
+          <span class="mt-6 font-serif text-4xl">{product.data.name}</span>
+          <span class="mt-2 text-[17px] text-ink">{product.data.tagline}</span>
+          <span class="mt-3 text-[15px] leading-relaxed text-muted">{product.data.summary}</span>
+          <span class="mt-auto pt-6 text-[14px] text-accent group-hover:text-ink">See {product.data.name}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>

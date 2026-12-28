@@ -1,229 +1,235 @@
 @import "tailwindcss";
-@import "@phosphor-icons/web/regular";
-@import "@phosphor-icons/web/duotone";
+@import "@fontsource-variable/inter/wght.css";
+@import "@fontsource-variable/newsreader/opsz.css";
+@plugin "@tailwindcss/typography";
 
-@theme {
-  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
-  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  --font-hand: "Caveat", cursive;
+/* The theme lives on <html data-theme>. A script in the head sets it from the
+   saved choice or the system setting; without JavaScript the media query below
+   still follows the system. Colors come from the brand kit (octopyid/brand):
+   paper for light, ink for dark. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-  --color-paper: #f3edde;
-  --color-paper-deep: #e7ddc4;
-  --color-card: #faf6ea;
-  --color-ink: #1c1a16;
-  --color-ink-soft: #4a453b;
-  --color-ink-faint: #6a5f4d;
-  --color-marker: #c23a28;
-  --color-pen: #274e9e;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  background-color: var(--color-paper);
-  color: var(--color-ink);
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+:root {
+  color-scheme: light;
+  --c-paper: #ffffff;
+  --c-surface: #f6f8fb;
+  --c-mist: #eef2f8;
+  --c-line: #dde3ee;
+  --c-ink: #0f172a;
+  --c-muted: #5a6478;
+  --c-accent: #2f5bd8;
+  --c-on-accent: #ffffff;
 }
 
-::selection {
-  background: var(--color-marker);
-  color: var(--color-paper);
-}
-
-/* Film grain over everything — the tactile bit */
-.grain {
-  position: fixed;
-  inset: 0;
-  z-index: 70;
-  pointer-events: none;
-  opacity: 0.055;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-/* Faint workshop grid */
-.blueprint-grid {
-  background-image:
-    linear-gradient(to right, rgb(28 26 22 / 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(28 26 22 / 0.05) 1px, transparent 1px);
-  background-size: 36px 36px;
-}
-
-/* Masking tape strip — torn ends, faint creases */
-.tape {
-  position: absolute;
-  width: 96px;
-  height: 28px;
-  background: linear-gradient(to bottom, rgb(231 218 183 / 0.92), rgb(221 206 165 / 0.92));
-  box-shadow: 0 1px 3px rgb(28 26 22 / 0.14);
-  /* hand-torn ends instead of a scissor cut */
-  clip-path: polygon(
-    3% 2%, 30% 0%, 65% 3%, 97% 1%,
-    100% 12%, 97% 28%, 99.5% 45%, 96.5% 62%, 99% 78%, 96% 95%,
-    70% 98%, 35% 100%, 8% 97%,
-    0.5% 85%, 3% 68%, 0% 50%, 2.5% 32%, 0.5% 15%
-  );
-}
-.tape::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    repeating-linear-gradient(
-      100deg,
-      transparent 0 9px,
-      rgb(28 26 22 / 0.045) 9px 11px
-    ),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.1), transparent 45%);
-}
-
-/* Rubber stamp label */
-.stamp {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  border: 2px solid currentColor;
-  border-radius: 3px;
-  padding: 0.42rem 0.9rem 0.36rem 1.15rem;
-  transform: rotate(-3deg);
-  opacity: 0.94;
-}
-
-/* Index card */
-.work-card {
-  background-color: var(--color-card);
-  border: 1px solid rgb(28 26 22 / 0.14);
-  box-shadow:
-    0 1px 2px rgb(28 26 22 / 0.06),
-    0 12px 32px -12px rgb(28 26 22 / 0.18);
-}
-
-/* Scroll reveal */
-.reveal {
-  opacity: 0;
-  transform: translateY(26px);
-  transition:
-    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: var(--reveal-delay, 0ms);
-}
-.reveal.in {
-  opacity: 1;
-  transform: none;
-}
-
-/* Article typography — field notes */
-.prose-bench {
-  color: var(--color-ink-soft);
-  line-height: 1.85;
-  font-size: 1.05rem;
-}
-.prose-bench > *:first-child {
-  margin-top: 0;
-}
-.prose-bench h2 {
-  font-family: var(--font-display);
-  color: var(--color-ink);
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  font-size: 1.7rem;
-  line-height: 1.3;
-  margin: 2.75rem 0 1rem;
-}
-.prose-bench h3 {
-  font-family: var(--font-display);
-  color: var(--color-ink);
-  font-weight: 500;
-  font-size: 1.35rem;
-  margin: 2.25rem 0 0.75rem;
-}
-.prose-bench p {
-  margin: 1.3rem 0;
-}
-.prose-bench a {
-  color: var(--color-pen);
-  text-decoration: underline;
-  text-decoration-color: rgb(39 78 158 / 0.4);
-  text-underline-offset: 3px;
-}
-.prose-bench a:hover {
-  color: var(--color-ink);
-}
-.prose-bench strong {
-  color: var(--color-ink);
-  font-weight: 600;
-}
-.prose-bench blockquote {
-  border-left: 3px solid var(--color-marker);
-  background: rgb(28 26 22 / 0.04);
-  margin: 1.75rem 0;
-  padding: 1rem 1.4rem;
-  font-style: italic;
-  color: var(--color-ink);
-}
-.prose-bench blockquote p {
-  margin: 0.5rem 0;
-}
-.prose-bench ul,
-.prose-bench ol {
-  margin: 1.3rem 0;
-  padding-left: 1.5rem;
-}
-.prose-bench ul {
-  list-style: disc;
-}
-.prose-bench ol {
-  list-style: decimal;
-}
-.prose-bench li {
-  margin: 0.5rem 0;
-}
-.prose-bench li::marker {
-  color: var(--color-marker);
-}
-.prose-bench pre {
-  background: var(--color-ink);
-  color: var(--color-paper);
-  padding: 1.3rem 1.4rem;
-  border-radius: 6px;
-  overflow-x: auto;
-  margin: 1.75rem 0;
-  font-size: 0.85rem;
-  line-height: 1.7;
-}
-.prose-bench pre code {
-  background: none;
-  padding: 0;
-  color: inherit;
-  font-size: inherit;
-}
-.prose-bench :not(pre) > code {
-  font-family: var(--font-mono);
-  font-size: 0.88em;
-  background: rgb(28 26 22 / 0.07);
-  padding: 0.15em 0.45em;
-  border-radius: 4px;
-  color: var(--color-ink);
-}
-.prose-bench hr {
-  border: none;
-  border-top: 1px dashed rgb(28 26 22 / 0.2);
-  margin: 2.5rem 0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --c-paper: #0b1020;
+    --c-surface: #131a2e;
+    --c-mist: #1b2440;
+    --c-line: #27314f;
+    --c-ink: #e8edf7;
+    --c-muted: #9aa6bf;
+    --c-accent: #7c9cff;
+    --c-on-accent: #0b1020;
   }
-  .reveal {
-    opacity: 1 !important;
-    transform: none !important;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --c-paper: #0b1020;
+  --c-surface: #131a2e;
+  --c-mist: #1b2440;
+  --c-line: #27314f;
+  --c-ink: #e8edf7;
+  --c-muted: #9aa6bf;
+  --c-accent: #7c9cff;
+  --c-on-accent: #0b1020;
+}
+
+@theme inline {
+  --font-serif: "Newsreader Variable", ui-serif, Georgia, serif;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-paper: var(--c-paper);
+  --color-surface: var(--c-surface);
+  --color-mist: var(--c-mist);
+  --color-line: var(--c-line);
+  --color-ink: var(--c-ink);
+  --color-muted: var(--c-muted);
+  --color-accent: var(--c-accent);
+  --color-on-accent: var(--c-on-accent);
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 80px;
+  }
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-serif font-normal;
+  }
+  :where(a, button, summary, [tabindex]):focus-visible {
+    @apply rounded-sm outline-2 outline-offset-2 outline-accent;
+  }
+}
+
+@layer components {
+  /* Small uppercase section labels, carried over from design J: they mark
+     each section the way a case file marks its fields. */
+  .label {
+    @apply font-sans text-[13px] font-medium tracking-[0.12em] text-muted uppercase;
+  }
+  /* A hollow via pad, the same shape as the pads in the logo. */
+  .via {
+    @apply inline-block size-3 shrink-0 rounded-full border-[2.5px] border-current;
+  }
+  .container-page {
+    @apply mx-auto max-w-[1200px] px-5 md:px-8;
+  }
+}
+
+/* Images that only fit one theme (README pictures, product screenshots). */
+.only-dark {
+  display: none !important;
+}
+:root[data-theme="dark"] .only-dark {
+  display: revert !important;
+}
+:root[data-theme="dark"] .only-light {
+  display: none !important;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .only-dark {
+    display: revert !important;
+  }
+  :root:not([data-theme]) .only-light {
+    display: none !important;
+  }
+}
+
+/* Long-form text: blog posts and READMEs. */
+.prose-octopy {
+  /* Applied first so the theme colors below win over the plugin's defaults. */
+  @apply prose max-w-none text-[17px] leading-relaxed;
+  overflow-wrap: break-word;
+  --tw-prose-body: var(--c-ink);
+  --tw-prose-headings: var(--c-ink);
+  --tw-prose-lead: var(--c-muted);
+  --tw-prose-links: var(--c-accent);
+  --tw-prose-bold: var(--c-ink);
+  --tw-prose-counters: var(--c-muted);
+  --tw-prose-bullets: var(--c-muted);
+  --tw-prose-hr: var(--c-line);
+  --tw-prose-quotes: var(--c-ink);
+  --tw-prose-quote-borders: var(--c-line);
+  --tw-prose-captions: var(--c-muted);
+  --tw-prose-code: var(--c-ink);
+  --tw-prose-pre-code: var(--c-ink);
+  --tw-prose-pre-bg: var(--c-surface);
+  --tw-prose-th-borders: var(--c-line);
+  --tw-prose-td-borders: var(--c-line);
+}
+.prose-octopy :where(h1, h2, h3, h4):not(:where(.not-prose *)) {
+  @apply font-serif font-normal tracking-[-0.01em];
+}
+.prose-octopy :where(h2):not(:where(.not-prose *)) {
+  @apply mt-12 text-3xl;
+}
+.prose-octopy :where(h3):not(:where(.not-prose *)) {
+  @apply text-2xl;
+}
+.prose-octopy :where(a):not(:where(.not-prose *)) {
+  @apply font-normal underline-offset-4 hover:text-ink;
+}
+.prose-octopy :where(code):not(:where(pre code, .not-prose *)) {
+  @apply rounded bg-mist px-1.5 py-0.5 font-normal before:content-none after:content-none;
+  overflow-wrap: anywhere;
+}
+.prose-octopy :where(pre):not(:where(.not-prose *)) {
+  @apply rounded-xl border border-line text-[14px] leading-relaxed;
+}
+.prose-octopy :where(img):not(:where(.not-prose *)) {
+  @apply my-4 inline-block rounded-md;
+}
+.prose-octopy :where(table):not(:where(.not-prose *)) {
+  @apply block overflow-x-auto;
+}
+.prose-octopy [align="center"] {
+  text-align: center;
+}
+.prose-octopy details {
+  @apply my-6 rounded-xl border border-line px-5 py-3;
+}
+.prose-octopy summary {
+  @apply cursor-pointer font-medium;
+}
+.prose-octopy blockquote {
+  @apply font-normal not-italic;
+}
+.prose-octopy blockquote p:first-of-type::before,
+.prose-octopy blockquote p:last-of-type::after {
+  content: none;
+}
+
+/* GitHub alerts (> [!NOTE] and friends) in READMEs. */
+.callout {
+  @apply my-6 rounded-xl border border-line bg-surface px-5 py-4;
+}
+.callout > :first-child {
+  @apply mt-0;
+}
+.callout > :last-child {
+  @apply mb-0;
+}
+.callout-title {
+  @apply text-[13px] font-medium tracking-[0.12em] uppercase;
+}
+.callout-warning,
+.callout-caution {
+  border-left: 3px solid #c2410c;
+}
+.callout-note,
+.callout-tip,
+.callout-important {
+  border-left: 3px solid var(--c-accent);
+}
+
+/* Shiki renders both themes as CSS variables; pick one by theme. */
+.astro-code,
+.shiki {
+  background-color: var(--c-surface) !important;
+}
+.astro-code span,
+.shiki span {
+  color: var(--shiki-light);
+}
+:root[data-theme="dark"] .astro-code span,
+:root[data-theme="dark"] .shiki span {
+  color: var(--shiki-dark);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .astro-code span,
+  :root:not([data-theme]) .shiki span {
+    color: var(--shiki-dark);
+  }
+}
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  article,
+  li,
+  dl {
+    break-inside: avoid;
   }
 }

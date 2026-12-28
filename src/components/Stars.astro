@@ -1,0 +1,13 @@
+---
+import type { RepoMeta } from "../lib/readme";
+interface Props {
+  meta: RepoMeta;
+  class?: string;
+}
+const { meta, class: className } = Astro.props;
+---
+{meta.stars !== undefined && (
+  <span class:list={["shrink-0 font-serif text-2xl", className]}>
+    {meta.stars.toLocaleString("en-US")} <span class="font-sans text-[13px] text-muted">{meta.stars === 1 ? "star" : "stars"}</span>
+  </span>
+)}

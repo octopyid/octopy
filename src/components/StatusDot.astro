@@ -1,0 +1,11 @@
+---
+// Status of a product, shown as a via pad like the ones in the logo.
+interface Props {
+  status: "live" | "beta" | "experimental" | "soon";
+  label: string;
+}
+const { status, label } = Astro.props;
+---
+<span class:list={["flex items-center gap-2 text-[13px] font-medium", status === "live" ? "text-accent" : status === "soon" ? "text-muted" : "text-ink"]}>
+  <span class="via" aria-hidden="true"></span>{label}
+</span>
