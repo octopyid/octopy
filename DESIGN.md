@@ -2,8 +2,9 @@
 
 Approved by the owner as prototype "J, Casebook light" (December 2026).
 
-- **Identity:** a software studio for public institutions. Calm, formal and
-  editorial, like a well-kept case file. Human-made, not a SaaS landing page.
+- **Identity:** a software studio for clients in Indonesia and abroad, with
+  government and education work as its proof. Calm, formal and editorial,
+  like a well-kept case file. Human-made, not a SaaS landing page.
 - **Logo:** Pads Via (open ring, center dot, three hollow via pads), from
   `octopyid/brand`. Drawn inline by `src/components/Logo.astro` so it follows
   the theme.
@@ -24,7 +25,12 @@ Approved by the owner as prototype "J, Casebook light" (December 2026).
 - No motion beyond hover colors: the audience is institutions reading a
   proposal, not a product launch.
 - Clients are listed by name only, with no logos, so every client looks equal
-  and nothing depends on logo permissions.
+  and nothing depends on logo permissions. They appear once, as one row each,
+  grouped by sector; the featured work repeats only the three case studies.
+- The site is in English. Indonesian terms (SPK, BAST, PMB, SIAKAD) are put in
+  plain English, with the Indonesian name in brackets only where a reader may
+  meet it.
+- The stack section lists only tools with public work to point at.
 - Only real clients, products and numbers. Star counts come from GitHub at
   build time.
 
