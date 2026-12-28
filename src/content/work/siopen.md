@@ -3,7 +3,7 @@ title: SIOPEN
 order: 1
 field: Procurement
 years: 2026–present
-summary: A procurement marketplace where government agencies order goods and services from registered merchants, used by two regencies.
+summary: A procurement marketplace where government agencies order goods and services from registered merchants, used by two regencies. SIOPEN connects over a thousand local small businesses with their regency government, handling billions of rupiah in purchases every month.
 clients:
   - name: UKPBJ Kab. Hulu Sungai Selatan
     url: https://siopen.hulusungaiselatankab.go.id
