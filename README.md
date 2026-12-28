@@ -27,6 +27,7 @@ npm run build    # static site in dist/
 | `src/pages/index.astro` | Home page |
 | `src/content/blog/` | Blog posts, one Markdown file each |
 | `src/content/products/` | Product pages (Tako, Poka, Fugu, Mobiq) |
+| `src/content/work/` | Client project pages under `/work` |
 | `src/data/repos.ts` | Repositories that get an open-source page |
 | `src/data/clients.ts` | Clients on the home page |
 | `src/data/site.ts` | Email, links and the main menu |
@@ -140,3 +141,36 @@ in the product files instead of failing.
 `wrangler.jsonc` tells `wrangler deploy` to upload `dist/` as static assets for
 the `octopy` Worker, with `404.html` for unknown addresses. The old `/notes` and
 `/workshop` addresses redirect through `redirects` in `astro.config.mjs`.
+
+## Adding a client project
+
+Add a Markdown file to `src/content/work/`. The file name becomes the address:
+`src/content/work/siopen.md` is published at `/work/siopen`. Copy an existing
+file for the fields; `order` sets the place in lists. To link it from the
+client list on the home page, set `caseStudy` to the file name in
+`src/data/clients.ts`.
+
+## Adding screenshots
+
+Galleries on product and work pages show a "Screenshot coming soon" frame for
+every entry without an image. To replace one:
+
+1. Get the client's permission first, and make sure the screenshot shows no
+   personal data of citizens, customers or staff (names, numbers, addresses,
+   faces). Use test data or blur it.
+2. Save the image as PNG or WebP under `src/assets/work/<project>/`, for
+   example `src/assets/work/siopen/marketplace.png`. Desktop screens look best
+   at 16:10 (for example 1600×1000), phone screens at about 9:19.
+3. Add `image:` to the entry in the project's file, relative to that file:
+
+   ```yaml
+   gallery:
+     - image: ../../assets/work/siopen/marketplace.png
+       dark: ../../assets/work/siopen/marketplace-dark.png # optional
+       alt: The SIOPEN marketplace, as an agency sees it
+       caption: Marketplace
+   ```
+
+`kind: phone` makes an entry a phone screen. Astro resizes the images at build
+time, they load lazily, and a click opens a larger view. Product pages work the
+same way, with images under `src/assets/products/<product>/`.

@@ -1,4 +1,4 @@
-import { defineCollection } from "astro:content";
+import { defineCollection, type SchemaContext } from "astro:content";
 import { z } from "astro/zod";
 import { glob } from "astro/loaders";
 
@@ -17,6 +17,18 @@ const blog = defineCollection({
   }),
 });
 
+/** One screenshot in a gallery, shared by products and work. */
+const shotSchema = (image: SchemaContext["image"]) =>
+  z.object({
+    /** Leave out to show an empty, labeled slot until the screenshot exists (products only). */
+    image: image().optional(),
+    /** Optional dark-theme version of the same screen. */
+    dark: image().optional(),
+    alt: z.string(),
+    caption: z.string().optional(),
+    kind: z.enum(["phone", "desktop"]).default("desktop"),
+  });
+
 const products = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/products" }),
   schema: ({ image }) =>
@@ -32,20 +44,34 @@ const products = defineCollection({
       source: z.string().optional(),
       facts: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
       features: z.array(z.object({ title: z.string(), body: z.string() })).default([]),
-      gallery: z
-        .array(
-          z.object({
-            /** Leave out to show an empty, labeled slot until the screenshot exists. */
-            image: image().optional(),
-            /** Optional dark-theme version of the same screen. */
-            dark: image().optional(),
-            alt: z.string(),
-            caption: z.string().optional(),
-            kind: z.enum(["phone", "desktop"]).default("desktop"),
-          }),
-        )
-        .default([]),
+      gallery: z.array(shotSchema(image)).default([]),
     }),
 });
 
-export const collections = { blog, products };
+// Client projects, one Markdown file each, shown at /work/<file name>.
+const work = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/work" }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      /** Lower numbers come first in lists. */
+      order: z.number(),
+      /** Short label for the kind of work, such as "Procurement". */
+      field: z.string(),
+      years: z.string(),
+      summary: z.string(),
+      clients: z.array(z.object({ name: z.string(), url: z.url().optional(), note: z.string().optional() })).min(1),
+      /** What the client needed, in one or two sentences. */
+      needed: z.string(),
+      built: z.array(z.string()).min(1),
+      /** Who did what: Supian, Octopy, the client. */
+      role: z.string(),
+      /** Only tools that were really used. Leave out when unsure. */
+      stack: z.array(z.string()).default([]),
+      links: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
+      /** Screenshots without personal data. Entries without an image are not shown. */
+      gallery: z.array(shotSchema(image)).default([]),
+    }),
+});
+
+export const collections = { blog, products, work };

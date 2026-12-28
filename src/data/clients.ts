@@ -16,6 +16,8 @@ export type Client = {
   ongoing?: boolean;
   work: string;
   url?: string;
+  /** File name in src/content/work, when the project has its own page. */
+  caseStudy?: string;
 };
 
 export const clients: Client[] = [
@@ -27,6 +29,7 @@ export const clients: Client[] = [
     ongoing: true,
     work: "SIOPEN procurement marketplace, also run for Balangan Regency",
     url: "https://siopen.hulusungaiselatankab.go.id",
+    caseStudy: "siopen",
   },
   {
     name: "BAZNAS Kab. Tanah Laut",
@@ -35,6 +38,7 @@ export const clients: Client[] = [
     from: 2026,
     work: "Official website",
     url: "https://baznastanahlaut.or.id",
+    caseStudy: "baznas-tanah-laut",
   },
   {
     name: "PDAM Intan Banjar",
@@ -44,6 +48,7 @@ export const clients: Client[] = [
     to: 2023,
     work: "Customer app backend, servers and mail",
     url: "https://www.intanbanjar.id/",
+    caseStudy: "pdam-intan-banjar",
   },
   {
     name: "STAI Muhajirin",
@@ -52,6 +57,7 @@ export const clients: Client[] = [
     from: 2026,
     work: "Campus website, online admissions and academic system",
     url: "https://staimuhajirin.ac.id/",
+    caseStudy: "stai-muhajirin",
   },
   {
     name: "RPM Banjarbaru",

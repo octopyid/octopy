@@ -10,7 +10,7 @@ export const site = {
 };
 
 export const nav = [
-  { label: "Work", href: "/#cases" },
+  { label: "Work", href: "/work" },
   { label: "Clients", href: "/#clients" },
   { label: "Stack", href: "/#stack" },
   { label: "Products", href: "/products" },

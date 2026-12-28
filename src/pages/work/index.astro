@@ -1,0 +1,30 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+
+const work = (await getCollection("work")).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Work" description="Client systems built and run by Octopy: procurement, a water utility, a college and a zakat agency.">
+  <section class="container-page grid gap-10 pt-16 pb-24 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:pt-24">
+    <div class="lg:sticky lg:top-28 lg:self-start">
+      <p class="label">Work</p>
+      <h1 class="mt-4 text-5xl leading-tight lg:text-6xl">Client systems, one page each.</h1>
+      <p class="mt-5 max-w-sm text-[17px] leading-relaxed text-muted">What each client needed, what we built and who did what. The full list of clients is on the <a class="text-accent underline underline-offset-4 hover:text-ink" href="/#clients">home page</a>.</p>
+    </div>
+    <ol class="divide-y divide-line border-y border-line">
+      {work.map((entry, index) => (
+        <li>
+          <a href={`/work/${entry.id}`} class="group grid gap-2 py-6 sm:grid-cols-[3rem_minmax(0,1fr)_auto] sm:items-baseline sm:gap-6">
+            <span class="font-serif text-2xl text-accent">{String(index + 1).padStart(2, "0")}</span>
+            <span>
+              <span class="label">{entry.data.field}</span>
+              <span class="mt-2 block font-serif text-3xl leading-tight group-hover:text-accent">{entry.data.title}</span>
+              <span class="mt-2 block text-[15px] leading-relaxed text-muted">{entry.data.summary}</span>
+            </span>
+            <span class="text-[14px] whitespace-nowrap text-muted tabular-nums">{entry.data.years}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+</Base>

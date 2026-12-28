@@ -1,5 +1,7 @@
 ---
+import { getEntry } from "astro:content";
 import Base from "../../layouts/Base.astro";
+import Gallery from "../../components/Gallery.astro";
 import Stars from "../../components/Stars.astro";
 import { repos, type Repo } from "../../data/repos";
 import { getReadme, getRepoMeta } from "../../lib/readme";
@@ -15,6 +17,14 @@ interface Props {
 const { repo } = Astro.props;
 const [meta, readme] = await Promise.all([getRepoMeta(repo), getReadme(repo)]);
 const githubUrl = `https://github.com/${repo.repo}`;
+
+// A product's repository shows the product's first screenshots above the README,
+// unless the README already has screenshots of its own.
+const product = repo.product ? await getEntry("products", repo.product) : undefined;
+const shots = (product?.data.gallery ?? []).filter((shot) => shot.image);
+const readmeImages = readme.ok ? (readme.html.match(/<img\b/g) ?? []).length : 0;
+const preview =
+  readmeImages >= 2 ? [] : shots.every((shot) => shot.kind === "phone") ? shots.slice(0, 3) : shots.slice(0, 1);
 ---
 <Base title={repo.title} description={meta.description ?? repo.summary}>
   <section class="border-b border-line">
@@ -45,6 +55,20 @@ const githubUrl = `https://github.com/${repo.repo}`;
       {meta.starsAsOf && <p class="mt-6 text-[13px] text-muted">Stars as of {meta.starsAsOf}.</p>}
     </div>
   </section>
+
+  {preview.length > 0 && product && (
+    <section class="border-b border-line bg-surface" aria-labelledby="preview">
+      <div class="container-page py-12 lg:py-16">
+        <div class="flex items-baseline justify-between gap-4">
+          <h2 id="preview" class="label">Screenshots</h2>
+          <a class="text-[15px] text-accent underline underline-offset-4 hover:text-ink" href={`/products/${product.id}`}>All screenshots of {product.data.name}</a>
+        </div>
+        <div class="mt-8">
+          <Gallery shots={preview} />
+        </div>
+      </div>
+    </section>
+  )}
 
   <section class="mx-auto max-w-[860px] px-5 py-14 md:px-8 lg:py-20">
     <p class="label">README.md</p>
