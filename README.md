@@ -132,9 +132,11 @@ the brand kit's `paper` (light) and `ink` (dark) themes.
 
 ## Deploy
 
-`main` deploys to octopy.dev on every push.
+`main` deploys to octopy.dev on every push, through Cloudflare's build from
+this repository (`npm run build`, output in `dist/`). The build needs internet
+access for the READMEs; when GitHub can't be reached it falls back to the facts
+in the product files instead of failing.
 
-The `Dockerfile` builds the site and serves `dist/` with nginx on port 80;
-`compose.yaml` runs it. The build needs internet access for the READMEs.
-`deploy/nginx.conf` also redirects the old `/notes` and `/workshop` addresses.
-`dist/` can also be served by any static host.
+`wrangler.jsonc` tells `wrangler deploy` to upload `dist/` as static assets for
+the `octopy` Worker, with `404.html` for unknown addresses. The old `/notes` and
+`/workshop` addresses redirect through `redirects` in `astro.config.mjs`.
