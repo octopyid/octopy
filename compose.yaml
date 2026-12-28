@@ -1,0 +1,9 @@
+# For Tako (or plain Docker Compose). The site listens on port 80 inside the
+# container; put a proxy such as Traefik in front of it for the domain and HTTPS.
+services:
+  web:
+    build: .
+    image: octopy-dev:latest
+    restart: unless-stopped
+    expose:
+      - "80"
