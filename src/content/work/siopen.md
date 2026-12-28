@@ -34,18 +34,18 @@ gallery:
 id:
   field: Pengadaan
   years: 2026–sekarang
-  summary: Marketplace pengadaan tempat instansi pemerintah memesan barang dan jasa dari penyedia terdaftar, dipakai oleh dua kabupaten. SIOPEN menghubungkan lebih dari seribu usaha kecil lokal dengan pemerintah kabupatennya, dengan nilai belanja miliaran rupiah setiap bulan.
+  summary: Marketplace pengadaan tempat instansi pemerintah memesan barang dan jasa dari penyedia terdaftar, dipakai di dua kabupaten. Lebih dari seribu usaha kecil lokal terhubung dengan pemerintah kabupatennya lewat SIOPEN, dengan belanja miliaran rupiah setiap bulan.
   clients:
     - note: Unit pengadaan, Kabupaten Hulu Sungai Selatan
     - note: Lewat MoU dengan Hulu Sungai Selatan
-  needed: Satu tempat bagi instansi di kabupaten untuk memesan barang dan jasa dari penyedia terdaftar, dan bagi penyedia untuk menerima serta memenuhi pesanan itu.
+  needed: Satu tempat bagi instansi di kabupaten untuk memesan barang dan jasa dari penyedia terdaftar, dan bagi penyedia untuk menerima lalu memenuhi pesanan itu.
   built:
     - Marketplace web untuk instansi dan penyedia
-    - Satu aplikasi Android untuk kedua peran, penyedia dan instansi, yang tersambung ke server masing-masing kabupaten
-    - Server untuk kedua kabupaten, dipasang dan dijalankan oleh Octopy
-  role: Supian membangun SIOPEN sebagai developer kontrak di UKPBJ Kab. Hulu Sungai Selatan. Sejak 2026 Octopy memelihara dan mengembangkannya melalui kontrak pengadaan. Kabupaten Balangan memakai sistem yang sama lewat MoU dengan Hulu Sungai Selatan, di servernya sendiri, dan Octopy juga menjalankan server itu.
+    - Satu aplikasi Android untuk dua peran sekaligus, penyedia dan instansi, yang tersambung ke server tiap kabupaten
+    - Server untuk kedua kabupaten, dipasang dan dikelola Octopy
+  role: Supian membangun SIOPEN waktu masih jadi developer kontrak di UKPBJ Kab. Hulu Sungai Selatan. Sejak 2026, Octopy yang memelihara dan mengembangkannya lewat kontrak pengadaan. Kabupaten Balangan memakai sistem yang sama lewat MoU dengan Hulu Sungai Selatan, di server mereka sendiri, dan server itu juga kami yang kelola.
   gallery:
-    - alt: Marketplace SIOPEN, seperti yang dilihat instansi
+    - alt: Marketplace SIOPEN dari sisi instansi
       caption: Marketplace
     - alt: Daftar pesanan satu instansi
       caption: Pesanan

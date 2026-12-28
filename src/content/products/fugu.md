@@ -47,38 +47,38 @@ gallery:
     caption: What a blocked visitor sees
 id:
   statusLabel: Eksperimental
-  tagline: Ramah, sampai terancam.
-  summary: Web application firewall opsional untuk Tako. Fugu berdiri di antara Traefik dan layanan Anda, menanyakan setiap permintaan ke CrowdSec AppSec, lalu meneruskan atau memblokirnya.
+  tagline: Jinak, sampai diganggu.
+  summary: "Web application firewall opsional untuk Tako. Fugu berdiri di antara Traefik dan layanan Anda: setiap request dicek ke CrowdSec AppSec, lalu diteruskan atau diblokir."
   facts:
     - { label: Jenis, value: Web application firewall }
     - { label: Status, value: "Masih dikembangkan, di kanal nightly Tako" }
-    - { label: Ditulis dengan, value: Rust }
+    - { label: Bahasa, value: Rust }
     - { label: Lisensi, value: Apache 2.0 }
   features:
-    - title: Mengamati dulu
-      body: Layanan baru hanya mencatat apa yang seharusnya diblokir, sampai Anda mengalihkannya ke mode blokir.
+    - title: Pantau dulu
+      body: Layanan baru cuma mencatat request yang seharusnya diblokir, sampai Anda pindahkan ke mode blokir.
     - title: Layanan tetap jalan
-      body: Kalau Fugu atau CrowdSec mati, permintaan diteruskan tanpa diperiksa, atau ditolak jika Anda memilih begitu.
-    - title: Tidak bisa dilambatkan untuk lolos
-      body: Di mode blokir, permintaan yang tidak sempat dinilai CrowdSec akan ditolak.
-    - title: Bisa Anda koreksi
+      body: Kalau Fugu atau CrowdSec mati, request tetap diteruskan tanpa dicek, atau ditolak kalau Anda memilih begitu.
+    - title: Tak bisa lolos dengan memperlambat
+      body: Di mode blokir, request yang tidak sempat dinilai CrowdSec langsung ditolak.
+    - title: Bisa dikecualikan
       body: Matikan satu aturan untuk satu path di satu layanan.
-    - title: Menutup penyerang berulang
-      body: Larangan untuk alamat yang terus menyerang, jika Anda mengaktifkannya untuk sebuah layanan.
-    - title: Mencatat seperlunya
-      body: Kejadian hanya mencatat alamat dan aturan yang cocok, tidak pernah isi permintaan, cookie atau header otentikasi.
+    - title: Blokir penyerang berulang
+      body: Ban untuk alamat yang terus menyerang, kalau Anda aktifkan di sebuah layanan.
+    - title: Log seperlunya
+      body: Log hanya menyimpan alamat dan aturan yang cocok, tidak pernah isi request, cookie, atau header autentikasi.
   gallery:
-    - alt: Permintaan yang ditangkap Fugu dari semua layanan, di konsol Tako
-      caption: Permintaan yang ditangkap
-    - alt: Satu permintaan yang diblokir dengan alamat lengkap, aturan yang cocok dan pengirimnya
-      caption: Memeriksa permintaan
-    - alt: Pengaturan satu layanan, dengan mode, aturan, larangan dan alamat yang tidak pernah diperiksa
-      caption: Pengaturan tiap layanan
+    - alt: Request yang ditangkap Fugu dari semua layanan, di konsol Tako
+      caption: Request yang tertangkap
+    - alt: Detail satu request yang diblokir, dengan alamat lengkap, aturan yang cocok, dan pengirimnya
+      caption: Detail request
+    - alt: Pengaturan satu layanan, berisi mode, aturan, ban, dan alamat yang tidak pernah dicek
+      caption: Pengaturan per layanan
     - alt: Mematikan satu aturan untuk satu path di sebuah layanan
-      caption: Melewati aturan di satu path
+      caption: Pengecualian di satu path
     - alt: Halaman yang dilihat pengunjung yang diblokir
-      caption: Yang dilihat pengunjung yang diblokir
-  note: Fugu belum punya rilis. Tako memasangnya sebagai eksperimen di kanal nightly, dan Fugu tetap mati sampai Anda menyalakannya untuk sebuah layanan.
+      caption: Tampilan untuk pengunjung yang diblokir
+  note: Fugu belum dirilis. Tako memasangnya sebagai eksperimen di kanal nightly, dan Fugu tetap mati sampai Anda nyalakan untuk sebuah layanan.
 ---
 
 Fugu has no release yet. Tako installs it as an experiment on its nightly channel, and it stays off until you turn it on for a service.

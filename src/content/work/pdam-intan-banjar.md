@@ -29,18 +29,18 @@ gallery:
     kind: phone
 id:
   field: Air minum
-  summary: Backend di balik aplikasi pelanggan sebuah perusahaan air minum daerah, beserta server dan email di bawahnya.
+  summary: Backend untuk aplikasi pelanggan PDAM, plus server dan email di belakangnya.
   clients:
     - note: Perusahaan air minum daerah
-  needed: Backend untuk aplikasi pelanggan, tempat pelanggan membayar tagihan, mengajukan sambungan baru dan mengirim pengaduan, serta server untuk menjalankannya.
+  needed: Backend untuk aplikasi pelanggan, tempat pelanggan bayar tagihan, mengajukan sambungan baru, dan kirim pengaduan, beserta server untuk menjalankannya.
   built:
     - Backend API untuk aplikasi pelanggan
-    - Penyiapan dan pengamanan server
+    - Setup dan pengamanan server
     - Server email
-  role: Octopy membangun backend-nya serta memasang, mengamankan dan menjalankan server dan email-nya.
+  role: Octopy membuat backend aplikasinya, lalu memasang, mengamankan, dan mengelola server dan email untuknya.
   gallery:
-    - alt: Membayar tagihan air di aplikasi pelanggan
-      caption: Pembayaran tagihan
+    - alt: Bayar tagihan air di aplikasi pelanggan
+      caption: Bayar tagihan
     - alt: Mengajukan sambungan baru di aplikasi pelanggan
       caption: Sambungan baru
     - alt: Mengirim pengaduan di aplikasi pelanggan

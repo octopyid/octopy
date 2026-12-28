@@ -25,19 +25,19 @@ gallery:
     caption: Content editor
 id:
   field: Badan amil zakat
-  summary: Situs web resmi badan amil zakat kabupaten, yang bisa diperbarui sendiri oleh stafnya.
+  summary: Website resmi BAZNAS kabupaten yang bisa diperbarui sendiri oleh stafnya.
   clients:
     - note: Badan amil zakat, Kabupaten Tanah Laut
-  needed: Situs web resmi yang bisa diperbarui staf tanpa perlu developer.
+  needed: Website resmi yang bisa diperbarui staf sendiri, tanpa harus memanggil developer.
   built:
-    - Situs web statis
-    - Editor konten untuk staf, berbasis Git
+    - Website statis
+    - Editor konten berbasis Git untuk staf
     - Hosting di Cloudflare Pages
-  role: Octopy membangun situs dan editornya serta menyiapkan hosting-nya.
-  stack: [Situs statis, CMS berbasis Git, Cloudflare Pages]
+  role: Octopy membuat website dan editornya, sekaligus menyiapkan hosting.
+  stack: [Website statis, CMS berbasis Git, Cloudflare Pages]
   gallery:
-    - alt: Beranda BAZNAS Kab. Tanah Laut
+    - alt: Beranda website BAZNAS Kab. Tanah Laut
       caption: Beranda
-    - alt: Editor konten yang dipakai staf untuk memperbarui situs
+    - alt: Editor konten yang dipakai staf untuk memperbarui website
       caption: Editor konten
 ---

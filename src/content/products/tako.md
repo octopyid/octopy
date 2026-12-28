@@ -48,38 +48,38 @@ gallery:
     caption: Load across the cluster
 id:
   statusLabel: Beta publik
-  tagline: Deploy ke setiap server milik Anda.
-  summary: Platform deploy self-hosted. Hubungkan repositori GitHub, lalu Tako membangun aplikasinya, memeriksa kesehatannya dan menyajikannya lewat HTTPS, di satu server Linux atau banyak, semua dari satu konsol.
+  tagline: Deploy ke semua server Anda sendiri.
+  summary: Platform deploy self-hosted. Sambungkan repo GitHub, lalu Tako yang mengurus build, health check, dan HTTPS, di satu server Linux atau banyak sekaligus, semuanya dari satu konsol.
   facts:
     - { label: Jenis, value: Platform deploy self-hosted }
     - { label: Status, value: "Beta publik, sebelum 1.0" }
     - { label: Berjalan di, value: "Linux, x86_64 atau arm64" }
-    - { label: Master terkecil, value: "1 CPU, RAM 1 GB" }
+    - { label: Master minimal, value: "1 CPU, RAM 1 GB" }
   features:
     - title: Deploy dari GitHub
-      body: Repositori, Dockerfile, stack Compose dan image siap pakai, di setiap push jika Anda mau.
-    - title: Memeriksa setiap rilis
-      body: Rilis baru menerima trafik hanya setelah health check lulus, dan otomatis kembali ke versi sebelumnya kalau gagal.
+      body: Repo, Dockerfile, stack Compose, atau image jadi, bisa otomatis di setiap push.
+    - title: Setiap rilis dicek dulu
+      body: Trafik baru dialihkan ke rilis baru setelah health check lolos, dan otomatis rollback kalau gagal.
     - title: Domain dan HTTPS
-      body: Traefik dan Let's Encrypt, dengan kata sandi dan pembatasan trafik di tempat yang Anda tentukan.
+      body: Traefik dan Let's Encrypt, plus password dan rate limit di bagian yang Anda tentukan.
     - title: Tanpa SSH ke server
-      body: Agen kecil di setiap server tersambung keluar ke master lewat mutual TLS, jadi node bisa berada di balik NAT.
-    - title: Log, metrik dan peringatan
-      body: Log build dan runtime, terminal web, serta peringatan ke Discord, Slack dan Telegram.
+      body: Agent kecil di tiap server terhubung keluar ke master lewat mutual TLS, jadi node bisa berada di balik NAT.
+    - title: Log, metrik, dan notifikasi
+      body: Log build dan runtime, terminal web, serta notifikasi ke Discord, Slack, dan Telegram.
     - title: Tanpa layanan tambahan
-      body: Semua data tersimpan di satu database SQLite. Tidak perlu mengelola PostgreSQL atau Redis.
+      body: Semua data ada di satu database SQLite. Tidak perlu mengurus PostgreSQL atau Redis.
   gallery:
-    - alt: Dasbor konsol Tako dengan node, bebannya dan aktivitas terbaru
-      caption: Dasbor
+    - alt: Dashboard konsol Tako dengan node, bebannya, dan aktivitas terbaru
+      caption: Dashboard
     - alt: Tampilan topologi, master yang terhubung ke worker beserta layanan di tiap node
-      caption: Setiap node dan isinya
+      caption: Semua node dan isinya
     - alt: Halaman Live, peta dunia berisi node di atas log akses
-      caption: Trafik secara langsung
-    - alt: Halaman layanan dengan kesehatan per jam dan per hari, container dan pemakaian sumber daya
+      caption: Trafik real-time
+    - alt: Halaman layanan dengan kesehatan per jam dan per hari, container, dan pemakaian resource
       caption: Kesehatan tiap layanan
-    - alt: Halaman monitor dengan grafik CPU, memori, jaringan dan penyimpanan
+    - alt: Halaman monitor dengan grafik CPU, memori, jaringan, dan storage
       caption: Beban seluruh cluster
-  note: Tako menjalankan layanan produksi Octopy sendiri. Tako memakai Docker, bukan Kubernetes, dan hanya punya satu master, jadi baca dulu batasannya di dokumentasi sebelum memilihnya.
+  note: Tako sudah menjalankan layanan produksi Octopy sendiri. Tako pakai Docker, bukan Kubernetes, dan hanya punya satu master, jadi cek dulu batasannya di dokumentasi sebelum memakainya.
 ---
 
 Tako runs Octopy's own production services. It uses Docker, not Kubernetes, and has a single master, so read the [limitations](https://docs.gettako.dev/limitations) before you choose it.

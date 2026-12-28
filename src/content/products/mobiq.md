@@ -32,25 +32,25 @@ gallery:
     kind: phone
 id:
   statusLabel: Dalam pengembangan
-  tagline: Manajemen armada untuk usaha rental kecil.
-  summary: Aplikasi Android untuk pemilik rental mobil dan motor. Aplikasi ini menunjukkan siapa memakai unit yang mana, kapan unit kembali, berapa pendapatannya, dan kapan pajak atau servis jatuh tempo. Mobiq masih nama sementara.
+  tagline: Kelola armada untuk usaha rental kecil.
+  summary: Aplikasi Android untuk pemilik rental mobil dan motor. Langsung kelihatan unit mana dipakai siapa, kapan kembali, berapa pendapatannya, dan kapan pajak atau servis jatuh tempo. Nama Mobiq masih sementara.
   facts:
     - { label: Platform, value: Android }
     - { label: Status, value: Dalam pengembangan }
   features:
-    - title: Siapa memakai unit mana
-      body: Setiap mobil dan motor dengan statusnya, dan siapa yang sedang menyewanya.
+    - title: Unit mana dipakai siapa
+      body: Setiap mobil dan motor beserta statusnya, dan siapa yang sedang menyewa.
     - title: Kapan unit kembali
-      body: Serah terima dan pengembalian hari ini dalam satu linimasa.
+      body: Serah terima dan pengembalian hari ini dalam satu timeline.
     - title: Berapa pendapatannya
-      body: Laporan bulanan dengan keuntungan setiap unit.
+      body: Laporan bulanan dengan keuntungan tiap unit.
     - title: Apa yang jatuh tempo
-      body: Tanggal pajak dan servis setiap unit, sebelum terlewat.
+      body: Tanggal pajak dan servis tiap unit, supaya tidak terlewat.
   gallery:
-    - alt: Beranda Mobiq dengan hal yang perlu perhatian, linimasa hari ini dan status armada
+    - alt: Beranda Mobiq dengan hal yang perlu dicek, timeline hari ini, dan status armada
       caption: Beranda
-    - alt: Daftar armada Mobiq dengan status kendaraan
-      caption: Unit
+    - alt: Daftar armada Mobiq dengan status tiap kendaraan
+      caption: Armada
     - alt: Laporan bulanan Mobiq dengan keuntungan per unit
       caption: Laporan bulanan
 ---

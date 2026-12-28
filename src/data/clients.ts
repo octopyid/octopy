@@ -8,7 +8,7 @@ export const sectors = ["Government", "Public services and education", "Private 
 
 export const sectorLabels: Record<Lang, Record<(typeof sectors)[number], string>> = {
   en: { Government: "Government", "Public services and education": "Public services and education", "Private sector": "Private sector" },
-  id: { Government: "Pemerintah", "Public services and education": "Layanan publik dan pendidikan", "Private sector": "Swasta" },
+  id: { Government: "Pemerintahan", "Public services and education": "Layanan publik & pendidikan", "Private sector": "Swasta" },
 };
 
 export type Client = {
@@ -39,7 +39,7 @@ export const clients: Client[] = [
     work: "SIOPEN procurement marketplace, also run for Balangan Regency",
     url: "https://siopen.hulusungaiselatankab.go.id",
     caseStudy: "siopen",
-    id: { about: "Unit pengadaan, Kabupaten Hulu Sungai Selatan", work: "Marketplace pengadaan SIOPEN, juga dijalankan untuk Kabupaten Balangan" },
+    id: { about: "Unit pengadaan, Kabupaten Hulu Sungai Selatan", work: "Marketplace pengadaan SIOPEN, juga kami kelola untuk Kabupaten Balangan" },
   },
   {
     name: "BAZNAS Kab. Tanah Laut",
@@ -49,7 +49,7 @@ export const clients: Client[] = [
     work: "Official website",
     url: "https://baznastanahlaut.or.id",
     caseStudy: "baznas-tanah-laut",
-    id: { about: "Badan amil zakat, Kabupaten Tanah Laut", work: "Situs web resmi" },
+    id: { about: "Badan amil zakat, Kabupaten Tanah Laut", work: "Website resmi" },
   },
   {
     name: "PDAM Intan Banjar",
@@ -60,7 +60,7 @@ export const clients: Client[] = [
     work: "Customer app backend, servers and mail",
     url: "https://www.intanbanjar.id/",
     caseStudy: "pdam-intan-banjar",
-    id: { about: "Perusahaan air minum daerah", work: "Backend aplikasi pelanggan, server dan email" },
+    id: { about: "Perusahaan air minum daerah", work: "Backend aplikasi pelanggan, server, dan email" },
   },
   {
     name: "STAI Muhajirin",
@@ -70,7 +70,7 @@ export const clients: Client[] = [
     work: "Campus website, online admissions and academic system",
     url: "https://staimuhajirin.ac.id/",
     caseStudy: "stai-muhajirin",
-    id: { about: "Sekolah tinggi agama Islam", work: "Situs kampus, PMB online dan SIAKAD" },
+    id: { about: "Sekolah tinggi agama Islam", work: "Website kampus, PMB online, dan SIAKAD" },
   },
   {
     name: "RPM Banjarbaru",
@@ -86,7 +86,7 @@ export const clients: Client[] = [
     about: "Mining company",
     from: 2020,
     work: "Company website",
-    id: { about: "Perusahaan tambang", work: "Situs web perusahaan" },
+    id: { about: "Perusahaan tambang", work: "Website perusahaan" },
   },
 ];
 
