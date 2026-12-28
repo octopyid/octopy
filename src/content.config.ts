@@ -29,6 +29,9 @@ const shotSchema = (image: SchemaContext["image"]) =>
     kind: z.enum(["phone", "desktop"]).default("desktop"),
   });
 
+/** Indonesian text for a gallery entry, matched to the English list by position. */
+const shotText = z.object({ alt: z.string().optional(), caption: z.string().optional() });
+
 const products = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/products" }),
   schema: ({ image }) =>
@@ -45,6 +48,20 @@ const products = defineCollection({
       facts: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
       features: z.array(z.object({ title: z.string(), body: z.string() })).default([]),
       gallery: z.array(shotSchema(image)).default([]),
+      /** Indonesian version of the text fields above, for /id/products. */
+      id: z
+        .object({
+          statusLabel: z.string(),
+          tagline: z.string(),
+          summary: z.string(),
+          facts: z.array(z.object({ label: z.string(), value: z.string() })),
+          features: z.array(z.object({ title: z.string(), body: z.string() })),
+          gallery: z.array(shotText),
+          /** Replaces the Markdown body, which stays English. */
+          note: z.string(),
+        })
+        .partial()
+        .optional(),
     }),
 });
 
@@ -71,6 +88,21 @@ const work = defineCollection({
       links: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
       /** Screenshots without personal data. Entries without an image are not shown. */
       gallery: z.array(shotSchema(image)).default([]),
+      /** Indonesian version of the text fields above, for /id/work. */
+      id: z
+        .object({
+          field: z.string(),
+          years: z.string(),
+          summary: z.string(),
+          clients: z.array(z.object({ note: z.string().optional() })),
+          needed: z.string(),
+          built: z.array(z.string()),
+          role: z.string(),
+          stack: z.array(z.string()),
+          gallery: z.array(shotText),
+        })
+        .partial()
+        .optional(),
     }),
 });
 

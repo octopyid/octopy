@@ -1,5 +1,11 @@
 ---
 import { site } from "../data/site";
+import type { Lang } from "../i18n";
+
+interface Props {
+  lang?: Lang;
+}
+const { lang = "en" } = Astro.props;
 
 const year = new Date().getFullYear();
 const links = [
@@ -15,7 +21,7 @@ const links = [
     <p>© {year} Octopy</p>
     <ul class="flex flex-wrap gap-x-6 gap-y-2">
       {links.map((link) => (
-        <li><a class="hover:text-ink" href={link.href}>{link.label}</a></li>
+        <li><a class="hover:text-ink" href={link.href} hreflang={lang !== "en" && link.href.startsWith("/") ? "en" : undefined}>{link.label}</a></li>
       ))}
     </ul>
   </div>

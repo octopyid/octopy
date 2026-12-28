@@ -1,0 +1,8 @@
+---
+import ProductPage from "../../../views/ProductPage.astro";
+import { productPaths } from "../../../lib/paths";
+
+export const getStaticPaths = productPaths;
+const { product } = Astro.props;
+---
+<ProductPage product={product} lang="id" />

@@ -1,0 +1,8 @@
+---
+import WorkPage from "../../../views/WorkPage.astro";
+import { workPaths } from "../../../lib/paths";
+
+export const getStaticPaths = workPaths;
+const { entry, next } = Astro.props;
+---
+<WorkPage entry={entry} next={next} lang="id" />

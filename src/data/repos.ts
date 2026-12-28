@@ -9,6 +9,8 @@ export type Repo = {
   title: string;
   /** One line shown in lists. */
   summary: string;
+  /** The same line in Indonesian, for the Indonesian home page. */
+  summaryId: string;
   kind: "Laravel" | "Filament" | "Go" | "Product";
   /** Product page that this repository belongs to, if any. */
   product?: string;
@@ -25,6 +27,7 @@ export const repos: Repo[] = [
     repo: "octopyid/laravel-impersonate",
     title: "laravel-impersonate",
     summary: "Log in as any user in a Laravel app.",
+    summaryId: "Masuk sebagai pengguna mana pun di aplikasi Laravel.",
     kind: "Laravel",
     fallbackStars: { count: 324, asOf: "December 2026" },
   },
@@ -33,6 +36,7 @@ export const repos: Repo[] = [
     repo: "getpoka/poka-ce",
     title: "poka-ce",
     summary: "Poka Community Edition, offline personal finance under Apache 2.0.",
+    summaryId: "Poka Community Edition, keuangan pribadi offline dengan lisensi Apache 2.0.",
     kind: "Product",
     product: "poka",
     fallbackStars: { count: 68, asOf: "December 2026" },
@@ -42,6 +46,7 @@ export const repos: Repo[] = [
     repo: "octopyid/filament-palette",
     title: "filament-palette",
     summary: "Let users switch the color palette of a Filament panel.",
+    summaryId: "Pengguna bisa mengganti palet warna panel Filament.",
     kind: "Filament",
     fallbackStars: { count: 13, asOf: "December 2026" },
   },
@@ -50,6 +55,7 @@ export const repos: Repo[] = [
     repo: "gettako/tako",
     title: "tako",
     summary: "Self-hosted deploy platform for your own servers.",
+    summaryId: "Platform deploy self-hosted untuk server Anda sendiri.",
     kind: "Product",
     product: "tako",
     fallbackStars: { count: 10, asOf: "December 2026" },
@@ -59,6 +65,7 @@ export const repos: Repo[] = [
     repo: "octopyid/rune",
     title: "rune",
     summary: "A task runner where project tasks are CLI commands.",
+    summaryId: "Task runner yang menjadikan tugas proyek sebagai perintah CLI.",
     kind: "Go",
   },
   {
@@ -66,6 +73,7 @@ export const repos: Repo[] = [
     repo: "gettako/fugu",
     title: "fugu",
     summary: "Optional web application firewall for Tako.",
+    summaryId: "Web application firewall opsional untuk Tako.",
     kind: "Product",
     product: "fugu",
   },
@@ -74,6 +82,7 @@ export const repos: Repo[] = [
     repo: "octopyid/filament-tabify",
     title: "filament-tabify",
     summary: "Group Filament dashboard widgets into tabs.",
+    summaryId: "Kelompokkan widget dasbor Filament ke dalam tab.",
     kind: "Filament",
     fallbackStars: { count: 1, asOf: "December 2026" },
   },

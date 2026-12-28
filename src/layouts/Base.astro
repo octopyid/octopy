@@ -2,28 +2,53 @@
 import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import { site } from "../data/site";
+import { htmlLang, ogLocale, ui, type Alternates, type Lang } from "../i18n";
+import { absolute, organization } from "../lib/seo";
 
 interface Props {
+  lang?: Lang;
   title?: string;
   description?: string;
+  /**
+   * Addresses of this page in each language. Leave out for a page that exists
+   * in one language only; it then links to itself.
+   */
+  alternates?: Alternates;
   /** Set for blog posts so link previews read as an article. */
   article?: { published: Date; updated?: Date };
+  /** Structured data for this page, added next to the Organization. */
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  /** Keep the page out of search results, as for the 404 page. */
+  noindex?: boolean;
 }
 
-const { title, description = site.description, article } = Astro.props;
-const fullTitle = title ? `${title} · Octopy` : site.title;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+const { lang = "en", title, description = ui[lang].siteDescription, alternates, article, jsonLd, noindex = false } = Astro.props;
+const t = ui[lang];
+const fullTitle = title ? `${title} · Octopy` : t.siteTitle;
+const path = Astro.url.pathname;
+const canonical = absolute(path);
+const pageAlternates: Alternates = alternates ?? { [lang]: path };
 const ogImage = new URL("/og.png", Astro.site);
+const otherLocales = Object.keys(pageAlternates).filter((code) => code !== lang) as Lang[];
+const graph = [organization(), ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])];
+const structured = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
 ---
 <!doctype html>
-<html lang="en">
+<html lang={htmlLang[lang]}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
+    {pageAlternates.en && pageAlternates.id && (
+      <>
+        <link rel="alternate" hreflang="en" href={absolute(pageAlternates.en)} />
+        <link rel="alternate" hreflang="id" href={absolute(pageAlternates.id)} />
+        <link rel="alternate" hreflang="x-default" href={absolute(pageAlternates.en)} />
+      </>
+    )}
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)" />
@@ -34,17 +59,26 @@ const ogImage = new URL("/og.png", Astro.site);
     <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#2f5bd8" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="alternate" type="application/rss+xml" title="Octopy blog" href="/rss.xml" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="sitemap" href="/sitemap.xml" />
 
     <meta property="og:site_name" content="Octopy" />
-    <meta property="og:title" content={title ?? site.title} />
+    <meta property="og:title" content={title ?? t.siteTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={ogLocale[lang]} />
+    {otherLocales.map((code) => <meta property="og:locale:alternate" content={ogLocale[code]} />)}
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Octopy logo" />
     <meta property="og:type" content={article ? "article" : "website"} />
     {article && <meta property="article:published_time" content={article.published.toISOString()} />}
     {article?.updated && <meta property="article:modified_time" content={article.updated.toISOString()} />}
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title ?? t.siteTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <script type="application/ld+json" set:html={structured} />
 
     <script is:inline>
       // Runs before paint so the page never flashes the wrong theme.
@@ -57,11 +91,11 @@ const ogImage = new URL("/og.png", Astro.site);
     </script>
   </head>
   <body class="flex min-h-dvh flex-col">
-    <a href="#main" class="sr-only z-50 rounded-full bg-ink px-4 py-2 text-paper focus:not-sr-only focus:fixed focus:top-3 focus:left-3">Skip to content</a>
-    <Header />
+    <a href="#main" class="sr-only z-50 rounded-full bg-ink px-4 py-2 text-paper focus:not-sr-only focus:fixed focus:top-3 focus:left-3">{t.skip}</a>
+    <Header lang={lang} alternates={pageAlternates} />
     <main id="main" class="flex-1">
       <slot />
     </main>
-    <Footer />
+    <Footer lang={lang} />
   </body>
 </html>

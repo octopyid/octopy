@@ -2,6 +2,8 @@
 import { getEntry } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import Gallery from "../../components/Gallery.astro";
+import ImageZoom from "../../components/ImageZoom.astro";
+import { absolute, ids } from "../../lib/seo";
 import Stars from "../../components/Stars.astro";
 import { repos, type Repo } from "../../data/repos";
 import { getReadme, getRepoMeta } from "../../lib/readme";
@@ -17,6 +19,17 @@ interface Props {
 const { repo } = Astro.props;
 const [meta, readme] = await Promise.all([getRepoMeta(repo), getReadme(repo)]);
 const githubUrl = `https://github.com/${repo.repo}`;
+const jsonLd = {
+  "@type": "SoftwareSourceCode",
+  name: repo.title,
+  description: meta.description ?? repo.summary,
+  url: absolute(`/open-source/${repo.slug}`),
+  codeRepository: githubUrl,
+  ...(meta.language && { programmingLanguage: meta.language }),
+  ...(meta.license && { license: meta.license }),
+  author: { "@id": ids.person },
+  publisher: { "@id": ids.organization },
+};
 
 // A product's repository shows the product's first screenshots above the README,
 // unless the README already has screenshots of its own.
@@ -26,7 +39,7 @@ const readmeImages = readme.ok ? (readme.html.match(/<img\b/g) ?? []).length : 0
 const preview =
   readmeImages >= 2 ? [] : shots.every((shot) => shot.kind === "phone") ? shots.slice(0, 3) : shots.slice(0, 1);
 ---
-<Base title={repo.title} description={meta.description ?? repo.summary}>
+<Base title={repo.title} description={meta.description ?? repo.summary} jsonLd={jsonLd}>
   <section class="border-b border-line">
     <div class="container-page pt-14 pb-12 lg:pt-20">
       <a href="/open-source" class="text-[15px] text-muted hover:text-ink">← All open source</a>
@@ -73,7 +86,7 @@ const preview =
   <section class="mx-auto max-w-[860px] px-5 py-14 md:px-8 lg:py-20">
     <p class="label">README.md</p>
     {readme.ok ? (
-      <div class="prose-octopy mt-6" set:html={readme.html} />
+      <div class="prose-octopy mt-6" data-zoomable set:html={readme.html} />
     ) : (
       <div class="mt-6 rounded-2xl border border-dashed border-line p-8">
         <p class="text-[17px]">The README could not be loaded.</p>
@@ -81,4 +94,5 @@ const preview =
       </div>
     )}
   </section>
+  <ImageZoom />
 </Base>

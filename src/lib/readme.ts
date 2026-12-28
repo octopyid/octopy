@@ -151,6 +151,7 @@ export async function renderReadme(markdown: string, repoName: string): Promise<
     .use(rehypeStripBadges)
     .use(rehypeGithubAlerts)
     .use(rehypeRepoUrls, repoName)
+    .use(rehypeShiftHeadings)
     .use(rehypeSlug)
     .use(rehypeShiki, {
       themes: { light: "github-light", dark: "github-dark" },
@@ -345,7 +346,22 @@ function rehypeRepoUrls(repoName: string) {
       if (node.tagName === "img" && typeof props.src === "string") {
         props.src = resolve(props.src, raw);
         props.loading = "lazy";
+        // Screen readers skip an image with an empty alt instead of reading its address.
+        if (typeof props.alt !== "string") props.alt = "";
       }
+    });
+  };
+}
+
+/**
+ * The page already has the repository name as its one h1, so README headings
+ * move down a level: # becomes h2, ## becomes h3, down to h6.
+ */
+function rehypeShiftHeadings() {
+  return (tree: Root) => {
+    visit(tree, "element", (node) => {
+      const level = /^h([1-6])$/.exec(node.tagName)?.[1];
+      if (level) node.tagName = `h${Math.min(6, Number(level) + 1)}`;
     });
   };
 }

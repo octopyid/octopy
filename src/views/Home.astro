@@ -1,0 +1,363 @@
+---
+import { Picture } from "astro:assets";
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import Logo from "../components/Logo.astro";
+import Stars from "../components/Stars.astro";
+import StatusDot from "../components/StatusDot.astro";
+import { sectors, sectorLabels, clientsIn, clientNamed, yearsOf } from "../data/clients";
+import { repos } from "../data/repos";
+import { site } from "../data/site";
+import { getRepoMeta } from "../lib/readme";
+import { getPosts, slugOf } from "../lib/blog";
+import { bothLangs, formatDate, localePath, localize, translateMonthYear, type Lang } from "../i18n";
+import { home } from "../i18n/home";
+import { person, website } from "../lib/seo";
+import founderPhoto from "../assets/people/supian.jpg";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const c = home[lang];
+const L = (path: string) => localePath(lang, path);
+const englishOnly = lang !== "en" ? "en" : undefined;
+
+const products = (await getCollection("products"))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((product) => ({ id: product.id, data: localize(product.data, lang) }));
+const openSource = await Promise.all(repos.slice(0, 5).map(async (repo) => ({ repo, meta: await getRepoMeta(repo) })));
+const starsAsOf = openSource.find((entry) => entry.meta.starsAsOf)?.meta.starsAsOf;
+const posts = (await getPosts()).slice(0, 3);
+const hss = clientNamed("UKPBJ Kab. Hulu Sungai Selatan");
+
+// Each row names only work that a visitor can open: a product, a repository or a case study.
+const stack = [
+  {
+    group: c.stack.groups.backend,
+    tools: ["Laravel", "Filament", "Livewire"],
+    proof: [
+      { label: "SIOPEN", href: L("/work/siopen") },
+      { label: "laravel-impersonate", href: "/open-source/laravel-impersonate", en: true },
+      { label: "filament-palette", href: "/open-source/filament-palette", en: true },
+    ],
+  },
+  {
+    group: c.stack.groups.systems,
+    tools: ["Go", "Rust"],
+    proof: [
+      { label: "Tako", href: L("/products/tako") },
+      { label: "rune", href: "/open-source/rune", en: true },
+      { label: c.stack.fugu, href: L("/products/fugu") },
+    ],
+  },
+  {
+    group: c.stack.groups.mobile,
+    tools: ["Flutter", "Android"],
+    proof: [{ label: "Poka", href: L("/products/poka") }],
+  },
+  {
+    group: c.stack.groups.frontend,
+    tools: ["Vue", "Nuxt", "Next.js", "Astro"],
+    proof: [
+      { label: c.stack.takoConsole, href: L("/products/tako") },
+      { label: c.stack.thisSite, href: "https://github.com/octopyid/octopy" },
+    ],
+  },
+  {
+    group: c.stack.groups.infra,
+    tools: ["Linux", "Docker", "Traefik", "Cloudflare"],
+    proof: [
+      { label: "Tako", href: L("/products/tako") },
+      { label: c.stack.pdamServers, href: L("/work/pdam-intan-banjar") },
+    ],
+  },
+];
+
+const jsonLd = [website(), person(founderPhoto.src, c.founder.bio)];
+---
+<Base lang={lang} description={c.description} alternates={bothLangs("/")} jsonLd={jsonLd}>
+  <!-- Hero -->
+  <section class="relative overflow-hidden border-b border-line">
+    <div class="pointer-events-none absolute -top-10 -right-48 hidden size-[520px] text-mist sm:block dark:opacity-60 lg:-top-16 lg:-right-16 lg:size-[560px] print:hidden">
+      <Logo variant="mark" mono decorative class="size-full" />
+    </div>
+    <div class="container-page relative pt-20 pb-20 lg:pt-32 lg:pb-28">
+      <p class="label">{c.hero.label}</p>
+      <h1 class="mt-6 max-w-[14ch] text-[44px] leading-[1.02] tracking-[-0.02em] min-[380px]:text-[48px] sm:text-[64px] lg:text-[88px]">{c.hero.title}</h1>
+      <div class="mt-10 grid gap-8 border-t border-line pt-8 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:items-end">
+        <p class="max-w-xl text-[18px] leading-relaxed text-muted">{c.hero.lead}</p>
+        <div class="flex flex-wrap gap-3 md:justify-end">
+          <a href="#contact" class="inline-flex h-12 items-center rounded-full bg-accent px-6 font-medium text-on-accent hover:bg-ink hover:text-paper">{c.hero.primary}</a>
+          <a href="#cases" class="inline-flex h-12 items-center rounded-full border border-line px-6 font-medium hover:border-ink">{c.hero.secondary}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="container-page py-20 lg:py-28">
+    <div class="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
+      <div>
+        <p class="label">{c.services.label}</p>
+        <h2 class="mt-4 text-4xl leading-tight lg:text-5xl">{c.services.title}</h2>
+      </div>
+      <ol class="divide-y divide-line border-y border-line">
+        {c.services.items.map((item, index) => (
+          <li class="grid gap-2 py-7 sm:grid-cols-[4rem_minmax(0,1fr)]">
+            <span class="font-serif text-3xl text-accent">{String(index + 1).padStart(2, "0")}</span>
+            <div>
+              <h3 class="text-2xl">{item.title}</h3>
+              <p class="mt-2 text-[16px] leading-relaxed text-muted">{item.body}</p>
+              {"chips" in item && item.chips && (
+                <ul class="mt-4 flex flex-wrap gap-2 text-[13px] font-medium">
+                  {item.chips.map((doc) => <li class="rounded-full border border-line px-3 py-1">{doc}</li>)}
+                </ul>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div class="space-y-3 text-[15px] leading-relaxed text-muted lg:col-start-2">
+        <p class="text-ink">{c.services.location}{c.services.writing && ` ${c.services.writing}`}</p>
+        <p><span class="font-medium text-ink">{c.services.aiLabel}</span> {c.services.ai}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured work -->
+  <section id="cases" class="border-t border-line bg-surface">
+    <div class="container-page py-20 lg:py-28">
+      <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div><p class="label">{c.cases.label}</p><h2 class="mt-4 text-4xl leading-tight lg:text-5xl">{c.cases.title}</h2></div>
+        <p class="max-w-sm text-[16px] leading-relaxed text-muted">{c.cases.introBefore}<a class="text-accent underline underline-offset-4 hover:text-ink" href={L("/work")}>{c.cases.introLink}</a>{c.cases.introAfter}</p>
+      </div>
+
+      <div class="mt-12 space-y-5">
+        <article class="grid overflow-hidden rounded-2xl border border-line bg-paper lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+          <div class="p-6 sm:p-7 lg:p-10">
+            <p class="label">{c.cases.siopen.label}</p>
+            <h3 class="mt-4 text-3xl leading-tight lg:text-4xl"><a class="hover:text-accent" href={L("/work/siopen")}>{c.cases.siopen.title}</a></h3>
+            <p class="mt-4 text-[17px] leading-relaxed text-muted">{c.cases.siopen.body}</p>
+            <a class="mt-6 inline-flex text-[15px] font-medium text-accent underline underline-offset-4 hover:text-ink" href={L("/work/siopen")}>{c.cases.readCase}</a>
+          </div>
+          <dl class="divide-y divide-line border-t border-line lg:border-t-0 lg:border-l">
+            <div class="px-6 py-5 sm:px-7">
+              <dt class="label">{c.cases.clients}</dt>
+              <dd class="mt-2 space-y-1 text-[15px]">
+                <a class="block hover:text-accent" href={hss.url}>UKPBJ Kab. Hulu Sungai Selatan</a>
+                <a class="block hover:text-accent" href="https://siopen.balangankab.go.id">{c.cases.siopen.balangan}</a>
+              </dd>
+            </div>
+            <div class="px-6 py-5 sm:px-7"><dt class="label">{c.cases.system}</dt><dd class="mt-2 text-[15px]">{c.cases.siopen.system}</dd></div>
+            <div class="px-6 py-5 sm:px-7"><dt class="label">{c.cases.stack}</dt><dd class="mt-2 text-[15px]">Laravel, Filament, Android</dd></div>
+          </dl>
+        </article>
+        <div class="grid gap-5 md:grid-cols-2">
+          {[
+            { id: "pdam-intan-banjar", name: "PDAM Intan Banjar", copy: c.cases.pdam },
+            { id: "stai-muhajirin", name: "STAI Muhajirin", copy: c.cases.stai },
+          ].map((card) => (
+            <article class="flex flex-col rounded-2xl border border-line bg-paper p-6 sm:p-7 lg:p-9">
+              <p class="label">{card.copy.label}</p>
+              <h3 class="mt-4 text-3xl leading-tight"><a class="hover:text-accent" href={L(`/work/${card.id}`)}>{card.name}</a></h3>
+              <p class="mt-4 text-[16px] leading-relaxed text-muted">{card.copy.body}</p>
+              <p class="mt-auto pt-6 text-[14px] text-muted"><span class="text-ink">{c.cases.weBuilt}</span> {card.copy.built}</p>
+              <a class="mt-4 self-start text-[15px] font-medium text-accent underline underline-offset-4 hover:text-ink" href={L(`/work/${card.id}`)}>{c.cases.readCase}</a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Clients -->
+  <section id="clients" class="border-t border-line">
+    <div class="container-page grid gap-10 py-20 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:py-28">
+      <div class="lg:sticky lg:top-28 lg:self-start">
+        <p class="label">{c.clients.label}</p>
+        <h2 class="mt-4 text-4xl leading-tight lg:text-5xl">{c.clients.title}</h2>
+        <p class="mt-5 max-w-sm text-[16px] leading-relaxed text-muted">{c.clients.intro}</p>
+      </div>
+      <div class="space-y-10">
+        {sectors.map((sector) => (
+          <div>
+            <h3 class="label">{sectorLabels[lang][sector]}</h3>
+            <ul class="mt-3 divide-y divide-line border-y border-line">
+              {clientsIn(sector).map((client) => {
+                const text = lang === "en" ? client : { ...client, ...client.id };
+                return (
+                  <li class="grid gap-x-6 gap-y-1 py-4 sm:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_7.5rem] sm:items-baseline">
+                    <div>
+                      <div class="flex items-baseline justify-between gap-4">
+                        <p class="font-serif text-[20px] leading-snug">
+                          {client.url ? <a class="underline decoration-line decoration-1 underline-offset-4 hover:text-accent hover:decoration-accent" href={client.url}>{client.name}</a> : client.name}
+                        </p>
+                        <p class="shrink-0 text-[14px] text-muted tabular-nums sm:hidden">{yearsOf(client, lang)}</p>
+                      </div>
+                      <p class="mt-1 text-[14px] leading-snug text-muted">{text.about}</p>
+                    </div>
+                    <p class="text-[15px] leading-snug">{client.caseStudy ? <a class="underline decoration-line underline-offset-4 hover:text-accent hover:decoration-accent" href={L(`/work/${client.caseStudy}`)}>{text.work}</a> : text.work}</p>
+                    <p class="hidden text-right text-[14px] text-muted tabular-nums sm:block">{yearsOf(client, lang)}</p>
+                  </li>
+                );
+              })}
+            </ul>
+            {sector === "Private sector" && <p class="mt-4 text-[14px] text-muted">{c.clients.more}</p>}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Stack -->
+  <section id="stack" class="border-t border-line bg-surface">
+    <div class="container-page grid gap-10 py-20 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:py-28">
+      <div class="lg:sticky lg:top-28 lg:self-start">
+        <p class="label">{c.stack.label}</p>
+        <h2 class="mt-4 text-4xl leading-tight lg:text-5xl">{c.stack.title}</h2>
+        <p class="mt-5 max-w-sm text-[16px] leading-relaxed text-muted">{c.stack.intro}</p>
+      </div>
+      <dl class="divide-y divide-line border-y border-line">
+        {stack.map((row) => (
+          <div class="grid gap-2 py-5 sm:grid-cols-[8.5rem_minmax(0,1fr)] sm:gap-6">
+            <dt class="label pt-1">{row.group}</dt>
+            <dd>
+              <p class="font-serif text-[24px] leading-snug">{row.tools.join(", ")}</p>
+              <p class="mt-1.5 text-[14px] leading-relaxed text-muted">
+                <span>{c.stack.in}</span>
+                {row.proof.map((item, index) => (
+                  <>
+                    <a class="text-ink underline decoration-line underline-offset-4 hover:text-accent hover:decoration-accent" href={item.href} hreflang={"en" in item && item.en ? englishOnly : undefined}>{item.label}</a>{index < row.proof.length - 1 ? ", " : ""}
+                  </>
+                ))}
+              </p>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- Open source -->
+  <section id="open-source" class="border-t border-line">
+    <div class="container-page grid gap-10 py-20 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:py-28">
+      <div>
+        <p class="label">{c.openSource.label}</p>
+        <h2 class="mt-4 text-4xl leading-tight lg:text-5xl">{c.openSource.title}</h2>
+        <p class="mt-5 max-w-sm text-[16px] leading-relaxed text-muted">{c.openSource.intro}</p>
+        <a class="mt-6 inline-flex text-[15px] font-medium text-accent underline underline-offset-4 hover:text-ink" href="/open-source" hreflang={englishOnly}>{c.openSource.all}</a>
+        {c.openSource.note && <p class="mt-3 text-[14px] text-muted">{c.openSource.note}</p>}
+      </div>
+      <div>
+        <ul class="divide-y divide-line border-y border-line">
+          {openSource.map(({ repo, meta }, index) => (
+            <li>
+              <a href={`/open-source/${repo.slug}`} hreflang={englishOnly} class="group flex items-center justify-between gap-4 py-4">
+                <div class="min-w-0">
+                  <p class="truncate text-[17px] font-medium group-hover:text-accent">{repo.title}</p>
+                  <p class="text-[14px] text-muted">{lang === "en" ? repo.summary : repo.summaryId}</p>
+                </div>
+                <Stars meta={meta} lang={lang} class={index === 0 ? "text-accent" : undefined} />
+              </a>
+            </li>
+          ))}
+        </ul>
+        {starsAsOf && <p class="mt-3 text-[13px] text-muted">{c.openSource.asOf} {translateMonthYear(starsAsOf, lang)}.</p>}
+      </div>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section id="products" class="border-t border-line bg-surface">
+    <div class="container-page py-20 lg:py-28">
+      <div class="grid gap-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-end">
+        <div><p class="label">{c.products.label}</p><h2 class="mt-4 text-4xl leading-tight lg:text-5xl">{c.products.title}</h2></div>
+        <p class="max-w-lg text-[16px] leading-relaxed text-muted lg:justify-self-end">{c.products.intro}</p>
+      </div>
+      <div class="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+        {products.map((product) => (
+          <a href={L(`/products/${product.id}`)} class="group flex flex-col bg-paper p-6 hover:bg-mist">
+            <StatusDot status={product.data.status} label={product.data.statusLabel} />
+            <span class:list={["mt-6 font-serif text-3xl", product.data.status === "soon" && "text-muted"]}>{product.data.name}</span>
+            <span class="mt-2 text-[15px] leading-relaxed text-muted">{product.data.tagline}</span>
+            <span class="mt-auto pt-6 text-[14px] text-muted group-hover:text-ink">
+              {product.data.website ? new URL(product.data.website).host : c.products.details(product.data.name)}
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Founder -->
+  <section id="team" class="border-t border-line">
+    <div class="container-page grid gap-10 py-20 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-center lg:py-28">
+      <div>
+        <p class="label">{c.founder.label}</p>
+        <h2 class="mt-4 text-4xl leading-tight lg:text-5xl">{c.founder.title}</h2>
+        <p class="mt-5 max-w-sm text-[16px] leading-relaxed text-muted">{c.founder.intro}</p>
+        <p class="mt-4 max-w-sm text-[16px] leading-relaxed text-muted">{c.founder.team}</p>
+      </div>
+      <article class="grid gap-6 rounded-2xl border border-line bg-surface p-6 sm:grid-cols-[200px_minmax(0,1fr)] sm:items-start sm:p-8">
+        <Picture src={founderPhoto} formats={["avif", "webp"]} fallbackFormat="jpg" alt={c.founder.alt} widths={[200, 400]} sizes="(min-width: 640px) 200px, 112px" quality={80} class="size-28 rounded-xl object-cover ring-1 ring-line sm:size-[200px]" />
+        <div>
+          <h3 class="text-3xl">Supian M.</h3>
+          <p class="text-[15px] text-accent">{c.founder.role}</p>
+          <p class="mt-3 text-[16px] leading-relaxed text-muted">{c.founder.bio}</p>
+          <p class="mt-5 flex flex-wrap gap-x-5 gap-y-1 text-[15px]">
+            <a class="text-accent underline underline-offset-4 hover:text-ink" href={site.github}>GitHub</a>
+            <a class="text-accent underline underline-offset-4 hover:text-ink" href={site.linkedin}>LinkedIn</a>
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Blog -->
+  {posts.length > 0 && (
+    <section id="writing" class="border-t border-line bg-surface">
+      <div class="container-page py-20 lg:py-28">
+        <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p class="label">{c.blog.label}</p>
+            <h2 class="mt-4 text-4xl leading-tight lg:text-5xl">{c.blog.title}</h2>
+            {c.blog.note && <p class="mt-3 text-[14px] text-muted">{c.blog.note}</p>}
+          </div>
+          <a href="/blog" hreflang={englishOnly} class="text-[15px] font-medium text-accent underline underline-offset-4 hover:text-ink">{c.blog.all}</a>
+        </div>
+        <ul class="mt-12 grid gap-5 md:grid-cols-3">
+          {posts.map((post) => (
+            <li>
+              <a href={`/blog/${slugOf(post)}`} hreflang={englishOnly} class="group flex h-full flex-col rounded-2xl border border-line bg-paper p-6 hover:border-ink lg:p-7">
+                <time class="text-[14px] text-muted" datetime={post.data.date.toISOString()}>{formatDate(post.data.date, lang)}</time>
+                <span class="mt-4 font-serif text-2xl leading-snug group-hover:text-accent" lang="en">{post.data.title}</span>
+                {post.data.description && <span class="mt-3 line-clamp-3 text-[15px] leading-relaxed text-muted" lang="en">{post.data.description}</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <!-- Contact -->
+  <section id="contact" class="border-t border-line">
+    <div class="container-page py-20 text-center lg:py-32">
+      <Logo variant="mark" class="mx-auto size-16 text-ink" />
+      <h2 class="mx-auto mt-8 max-w-[18ch] text-4xl leading-tight sm:text-5xl lg:text-6xl">{c.contact.title}</h2>
+      <p class="mx-auto mt-5 max-w-lg text-[17px] leading-relaxed text-muted">{c.contact.body}</p>
+      <a href={`mailto:${site.email}?subject=${encodeURIComponent(c.contact.subject)}`} class="mt-8 inline-block font-serif text-3xl break-all text-accent underline decoration-1 underline-offset-8 hover:text-ink sm:text-4xl">{site.email}</a>
+      <ul class="mx-auto mt-6 max-w-lg space-y-1 text-[15px] leading-relaxed text-muted">
+        <li>{c.contact.reply}</li>
+        <li>{c.contact.payment}</li>
+      </ul>
+      <p class="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-2 text-[15px] text-muted">
+        <a class="hover:text-ink" href={site.whatsapp}>WhatsApp</a>
+        <a class="hover:text-ink" href={site.linkedin}>LinkedIn</a>
+        <a class="hover:text-ink" href={site.github}>GitHub</a>
+      </p>
+    </div>
+  </section>
+</Base>

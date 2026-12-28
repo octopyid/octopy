@@ -8,12 +8,3 @@ export const site = {
   github: "https://github.com/supianidz",
   linkedin: "https://linkedin.com/in/supianidz",
 };
-
-export const nav = [
-  { label: "Work", href: "/work" },
-  { label: "Clients", href: "/#clients" },
-  { label: "Stack", href: "/#stack" },
-  { label: "Products", href: "/products" },
-  { label: "Open source", href: "/open-source" },
-  { label: "Blog", href: "/blog" },
-];

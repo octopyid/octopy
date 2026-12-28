@@ -1,6 +1,8 @@
 ---
 import { render } from "astro:content";
 import Base from "../../layouts/Base.astro";
+import ImageZoom from "../../components/ImageZoom.astro";
+import { absolute, ids } from "../../lib/seo";
 import { getPosts, slugOf, readTime, formatDate, type Post } from "../../lib/blog";
 
 export async function getStaticPaths() {
@@ -19,8 +21,23 @@ interface Props {
 
 const { post, newer, older } = Astro.props;
 const { Content } = await render(post);
+const url = absolute(`/blog/${slugOf(post)}`);
+const jsonLd = {
+  "@type": "BlogPosting",
+  headline: post.data.title,
+  ...(post.data.description && { description: post.data.description }),
+  datePublished: post.data.date.toISOString(),
+  dateModified: (post.data.updated ?? post.data.date).toISOString(),
+  url,
+  mainEntityOfPage: url,
+  inLanguage: "en",
+  keywords: post.data.tags.join(", "),
+  author: { "@type": "Person", "@id": ids.person, name: "Supian M." },
+  publisher: { "@id": ids.organization },
+  image: absolute("/og.png"),
+};
 ---
-<Base title={post.data.title} description={post.data.description} article={{ published: post.data.date, updated: post.data.updated }}>
+<Base title={post.data.title} description={post.data.description} article={{ published: post.data.date, updated: post.data.updated }} jsonLd={jsonLd}>
   <article class="mx-auto max-w-[760px] px-5 pt-14 pb-20 md:px-8 lg:pt-20">
     <a href="/blog" class="text-[15px] text-muted hover:text-ink">← All posts</a>
     <p class="mt-10 text-[14px] text-muted">
@@ -35,7 +52,7 @@ const { Content } = await render(post);
         {post.data.tags.map((tag) => <li class="rounded-full border border-line px-3 py-1 text-muted">{tag}</li>)}
       </ul>
     )}
-    <div class="prose-octopy mt-12 border-t border-line pt-10">
+    <div class="prose-octopy mt-12 border-t border-line pt-10" data-zoomable>
       <Content />
     </div>
   </article>
@@ -58,4 +75,5 @@ const { Content } = await render(post);
       </div>
     </nav>
   )}
+  <ImageZoom />
 </Base>

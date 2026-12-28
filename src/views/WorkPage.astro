@@ -1,0 +1,125 @@
+---
+import { render, type CollectionEntry } from "astro:content";
+import Base from "../layouts/Base.astro";
+import Gallery from "../components/Gallery.astro";
+import { bothLangs, localePath, localize, type Lang } from "../i18n";
+import { pages } from "../i18n/pages";
+import { absolute, ids } from "../lib/seo";
+
+interface Props {
+  entry: CollectionEntry<"work">;
+  next: CollectionEntry<"work">;
+  lang: Lang;
+}
+
+const { entry, next, lang } = Astro.props;
+const t = pages[lang].work;
+const data = localize(entry.data, lang);
+const nextData = localize(next.data, lang);
+const { Content } = await render(entry);
+const hasBody = lang === "en" && Boolean(entry.body?.trim());
+const hostOf = (url: string) => new URL(url).host.replace(/^www\./, "");
+const path = `/work/${entry.id}`;
+const jsonLd = {
+  "@type": "CreativeWork",
+  name: data.title,
+  description: data.summary,
+  url: absolute(localePath(lang, path)),
+  creator: { "@id": ids.organization },
+  inLanguage: lang,
+};
+---
+<Base lang={lang} title={t.pageTitle(data.title, data.field)} description={data.summary} alternates={bothLangs(path)} jsonLd={jsonLd}>
+  <section class="border-b border-line">
+    <div class="container-page pt-14 pb-16 lg:pt-20 lg:pb-20">
+      <a href={localePath(lang, "/work")} class="text-[15px] text-muted hover:text-ink">{t.all}</a>
+      <div class="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-end">
+        <div>
+          <p class="label">{data.field} · <span class="whitespace-nowrap">{data.years}</span></p>
+          <h1 class="mt-5 text-[48px] leading-[1.02] tracking-[-0.02em] break-words sm:text-[56px] lg:text-[72px]">{data.title}</h1>
+          <p class="mt-5 max-w-xl text-[18px] leading-relaxed text-muted">{data.summary}</p>
+        </div>
+        <dl class="divide-y divide-line rounded-2xl border border-line">
+          <div class="px-6 py-4">
+            <dt class="label">{data.clients.length > 1 ? t.clients : t.client}</dt>
+            <dd class="mt-2 space-y-2 text-[15px]">
+              {data.clients.map((client) => (
+                <p>
+                  {client.url ? <a class="underline decoration-line underline-offset-4 hover:text-accent hover:decoration-accent" href={client.url}>{client.name}</a> : client.name}
+                  {client.note && <span class="block text-[14px] text-muted">{client.note}</span>}
+                </p>
+              ))}
+            </dd>
+          </div>
+          <div class="flex items-baseline justify-between gap-6 px-6 py-4">
+            <dt class="label">{t.years}</dt>
+            <dd class="text-[15px] tabular-nums">{data.years}</dd>
+          </div>
+          {data.stack.length > 0 && (
+            <div class="flex items-baseline justify-between gap-6 px-6 py-4">
+              <dt class="label">{t.stack}</dt>
+              <dd class="text-right text-[15px]">{data.stack.join(", ")}</dd>
+            </div>
+          )}
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container-page grid gap-10 py-16 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:py-24">
+      <div>
+        <p class="label">{t.brief}</p>
+        <h2 class="mt-4 text-3xl leading-tight lg:text-4xl">{t.needed}</h2>
+      </div>
+      <div class="space-y-10">
+        <p class="font-serif text-[24px] leading-snug lg:text-[28px]">{data.needed}</p>
+        <div>
+          <h3 class="label">{t.built}</h3>
+          <ul class="mt-3 divide-y divide-line border-y border-line">
+            {data.built.map((item) => <li class="py-3.5 text-[16px]">{item}</li>)}
+          </ul>
+        </div>
+        <div>
+          <h3 class="label">{t.role}</h3>
+          <p class="mt-3 text-[16px] leading-relaxed text-muted">{data.role}</p>
+        </div>
+        {hasBody && (
+          <div class="prose-octopy">
+            <Content />
+          </div>
+        )}
+        {data.links.length > 0 && (
+          <p class="flex flex-wrap gap-x-6 gap-y-2 text-[15px]">
+            {data.links.map((link) => (
+              <a class="text-accent underline underline-offset-4 hover:text-ink" href={link.url}>{hostOf(link.url)}</a>
+            ))}
+          </p>
+        )}
+      </div>
+    </div>
+  </section>
+
+  {data.gallery.length > 0 && (
+    <section class="border-t border-line bg-surface" aria-labelledby="gallery">
+      <div class="container-page py-16 lg:py-20">
+        <h2 id="gallery" class="label">{lang === "en" ? "Screenshots" : "Screenshot"}</h2>
+        <div class="mt-8">
+          <Gallery shots={data.gallery} lang={lang} />
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="border-t border-line">
+    <div class="container-page flex flex-col gap-6 py-14 sm:flex-row sm:items-center sm:justify-between">
+      {next.id !== entry.id && (
+        <a href={localePath(lang, `/work/${next.id}`)} class="group">
+          <span class="label">{t.next}</span>
+          <span class="mt-2 block font-serif text-3xl group-hover:text-accent">{nextData.title}</span>
+        </a>
+      )}
+      <a href={localePath(lang, "/") + "#contact"} class="inline-flex h-12 items-center self-start rounded-full bg-accent px-6 font-medium text-on-accent hover:bg-ink hover:text-paper sm:self-auto">{t.meeting}</a>
+    </div>
+  </section>
+</Base>

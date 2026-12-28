@@ -38,6 +38,36 @@ gallery:
     alt: Poka cash flow report
     caption: Reports
     kind: phone
+id:
+  statusLabel: Rilis
+  tagline: Keuangan pribadi untuk Android, open-core.
+  summary: Aplikasi pencatat pengeluaran dan anggaran untuk Android. Poka di Google Play menambahkan sinkronisasi cloud, dompet bersama, multi-mata uang dan asisten AI. Poka CE, edisi komunitas, menyimpan semuanya offline di ponsel dan bersifat open source.
+  facts:
+    - { label: Platform, value: Android }
+    - { label: Poka, value: Google Play }
+    - { label: Poka CE, value: "GitHub, Apache 2.0" }
+    - { label: Bahasa, value: "Inggris, Indonesia" }
+  features:
+    - title: Akun dan kantong
+      body: Beberapa akun dan kantong di dalamnya, dengan saldo yang langsung diperbarui saat Anda mencatat.
+    - title: Transaksi terpisah
+      body: Satu struk untuk beberapa kategori atau kantong, dengan jumlah yang diperiksa otomatis.
+    - title: Anggaran dan target
+      body: Batas bulanan per kategori atau akun, dan target tabungan yang terhubung ke kantongnya sendiri.
+    - title: Utang dan piutang
+      body: Uang yang dipinjam atau dipinjamkan, dengan cicilan dan arus kas yang sesuai.
+    - title: Ekspor
+      body: File Excel dengan beberapa sheet, dan backup JSON yang bisa diimpor kembali.
+    - title: Sinkronisasi dan berbagi
+      body: Di Poka versi Google Play, sinkronisasi antarperangkat, dompet bersama dan multi-mata uang.
+  gallery:
+    - alt: Dasbor beranda Poka
+      caption: Beranda
+    - alt: Layar transaksi Poka
+      caption: Transaksi
+    - alt: Laporan arus kas Poka
+      caption: Laporan
+  note: Poka tersedia di Google Play. Poka CE menyimpan setiap catatan di database SQLite lokal, tanpa akun, tanpa server dan tanpa pelacak.
 ---
 
 Poka is on [Google Play](https://play.google.com/store/apps/details?id=dev.octopy.poka). Poka CE stores every record in a local SQLite database, with no account, no server and no trackers.

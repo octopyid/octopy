@@ -30,4 +30,27 @@ gallery:
     alt: Mobiq monthly report with profit per unit
     caption: Monthly report
     kind: phone
+id:
+  statusLabel: Dalam pengembangan
+  tagline: Manajemen armada untuk usaha rental kecil.
+  summary: Aplikasi Android untuk pemilik rental mobil dan motor. Aplikasi ini menunjukkan siapa memakai unit yang mana, kapan unit kembali, berapa pendapatannya, dan kapan pajak atau servis jatuh tempo. Mobiq masih nama sementara.
+  facts:
+    - { label: Platform, value: Android }
+    - { label: Status, value: Dalam pengembangan }
+  features:
+    - title: Siapa memakai unit mana
+      body: Setiap mobil dan motor dengan statusnya, dan siapa yang sedang menyewanya.
+    - title: Kapan unit kembali
+      body: Serah terima dan pengembalian hari ini dalam satu linimasa.
+    - title: Berapa pendapatannya
+      body: Laporan bulanan dengan keuntungan setiap unit.
+    - title: Apa yang jatuh tempo
+      body: Tanggal pajak dan servis setiap unit, sebelum terlewat.
+  gallery:
+    - alt: Beranda Mobiq dengan hal yang perlu perhatian, linimasa hari ini dan status armada
+      caption: Beranda
+    - alt: Daftar armada Mobiq dengan status kendaraan
+      caption: Unit
+    - alt: Laporan bulanan Mobiq dengan keuntungan per unit
+      caption: Laporan bulanan
 ---

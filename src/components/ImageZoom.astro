@@ -1,0 +1,53 @@
+---
+// Lets readers tap an image inside a [data-zoomable] container to see it
+// larger. On a phone the large image scrolls sideways, so wide console
+// screenshots stay readable.
+---
+<dialog data-zoom-dialog class="m-auto max-h-[94vh] w-[min(1400px,96vw)] rounded-2xl border border-line bg-paper p-0 text-ink backdrop:bg-black/70">
+  <div class="flex items-center justify-between gap-4 border-b border-line px-4 py-2">
+    <p class="truncate text-[14px] text-muted" data-zoom-caption></p>
+    <button type="button" class="grid size-11 shrink-0 place-items-center rounded-full border border-line hover:border-ink" data-zoom-close aria-label="Close">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" /></svg>
+    </button>
+  </div>
+  <div class="max-h-[84vh] overflow-auto overscroll-contain bg-surface p-2" data-zoom-frame>
+    <img data-zoom-image alt="" class="mx-auto block h-auto max-w-none rounded-lg sm:max-w-full" />
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>("[data-zoom-dialog]");
+  if (dialog) {
+    const image = dialog.querySelector<HTMLImageElement>("[data-zoom-image]")!;
+    const caption = dialog.querySelector<HTMLElement>("[data-zoom-caption]")!;
+    const frame = dialog.querySelector<HTMLElement>("[data-zoom-frame]")!;
+    for (const img of document.querySelectorAll<HTMLImageElement>("[data-zoomable] img")) {
+      // Logos and tiny icons are not worth enlarging.
+      if (img.closest("a") || (img.width && img.width < 200)) continue;
+      img.classList.add("cursor-zoom-in");
+      img.tabIndex = 0;
+      img.setAttribute("role", "button");
+      const open = () => {
+        // On a phone, show the image about three screens wide: readable, and
+        // the reader scrolls across it instead of across a 2000-pixel original.
+        image.style.width = innerWidth < 640 ? `${Math.min(img.naturalWidth || 1200, innerWidth * 3)}px` : "";
+        image.src = img.currentSrc || img.src;
+        image.alt = img.alt;
+        caption.textContent = img.alt;
+        dialog.showModal();
+        frame.scrollTo(0, 0);
+      };
+      img.addEventListener("click", open);
+      img.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          open();
+        }
+      });
+    }
+    dialog.querySelector("[data-zoom-close]")?.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  }
+</script>

@@ -31,4 +31,24 @@ gallery:
   - alt: The SIOPEN Android app for merchants and agencies
     caption: Android app
     kind: phone
+id:
+  field: Pengadaan
+  years: 2026–sekarang
+  summary: Marketplace pengadaan tempat instansi pemerintah memesan barang dan jasa dari penyedia terdaftar, dipakai oleh dua kabupaten. SIOPEN menghubungkan lebih dari seribu usaha kecil lokal dengan pemerintah kabupatennya, dengan nilai belanja miliaran rupiah setiap bulan.
+  clients:
+    - note: Unit pengadaan, Kabupaten Hulu Sungai Selatan
+    - note: Lewat MoU dengan Hulu Sungai Selatan
+  needed: Satu tempat bagi instansi di kabupaten untuk memesan barang dan jasa dari penyedia terdaftar, dan bagi penyedia untuk menerima serta memenuhi pesanan itu.
+  built:
+    - Marketplace web untuk instansi dan penyedia
+    - Satu aplikasi Android untuk kedua peran, penyedia dan instansi, yang tersambung ke server masing-masing kabupaten
+    - Server untuk kedua kabupaten, dipasang dan dijalankan oleh Octopy
+  role: Supian membangun SIOPEN sebagai developer kontrak di UKPBJ Kab. Hulu Sungai Selatan. Sejak 2026 Octopy memelihara dan mengembangkannya melalui kontrak pengadaan. Kabupaten Balangan memakai sistem yang sama lewat MoU dengan Hulu Sungai Selatan, di servernya sendiri, dan Octopy juga menjalankan server itu.
+  gallery:
+    - alt: Marketplace SIOPEN, seperti yang dilihat instansi
+      caption: Marketplace
+    - alt: Daftar pesanan satu instansi
+      caption: Pesanan
+    - alt: Aplikasi Android SIOPEN untuk penyedia dan instansi
+      caption: Aplikasi Android
 ---

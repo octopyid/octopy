@@ -1,13 +1,16 @@
 ---
 import type { RepoMeta } from "../lib/readme";
+import { ui, type Lang } from "../i18n";
 interface Props {
   meta: RepoMeta;
   class?: string;
+  lang?: Lang;
 }
-const { meta, class: className } = Astro.props;
+const { meta, class: className, lang = "en" } = Astro.props;
+const t = ui[lang];
 ---
 {meta.stars !== undefined && (
   <span class:list={["shrink-0 font-serif text-2xl", className]}>
-    {meta.stars.toLocaleString("en-US")} <span class="font-sans text-[13px] text-muted">{meta.stars === 1 ? "star" : "stars"}</span>
+    {meta.stars.toLocaleString("en-US")} <span class="font-sans text-[13px] text-muted">{meta.stars === 1 ? t.star : t.stars}</span>
   </span>
 )}

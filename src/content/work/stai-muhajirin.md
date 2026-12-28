@@ -25,4 +25,23 @@ gallery:
     caption: Online admissions (PMB)
   - alt: The academic information system
     caption: Academic system (SIAKAD)
+id:
+  field: Pendidikan tinggi
+  summary: Situs web, penerimaan mahasiswa baru online dan sistem informasi akademik sebuah sekolah tinggi agama Islam, di server milik kampus sendiri.
+  clients:
+    - note: Sekolah tinggi agama Islam
+  needed: Situs kampus, penerimaan mahasiswa baru online (PMB) dan sistem informasi akademik (SIAKAD), semuanya berjalan di server milik kampus sendiri.
+  built:
+    - Situs web kampus
+    - Penerimaan mahasiswa baru online (PMB)
+    - Sistem informasi akademik (SIAKAD)
+    - Pemasangan di server milik kampus
+  role: Octopy membangun ketiga sistem itu dan memasangnya di server kampus.
+  gallery:
+    - alt: Situs web kampus STAI Muhajirin
+      caption: Situs kampus
+    - alt: Formulir penerimaan mahasiswa baru online
+      caption: PMB online
+    - alt: Sistem informasi akademik
+      caption: SIAKAD
 ---

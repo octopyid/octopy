@@ -1,11 +1,12 @@
 ---
 import Base from "../layouts/Base.astro";
 ---
-<Base title="Page not found">
+<Base title="Page not found" description="This page is not on octopy.dev. The home page links to everything else." noindex>
   <section class="container-page py-28 text-center lg:py-40">
     <p class="label">404</p>
     <h1 class="mx-auto mt-4 max-w-[16ch] text-5xl leading-tight lg:text-6xl">This page isn’t here.</h1>
     <p class="mx-auto mt-5 max-w-md text-[17px] leading-relaxed text-muted">It may have moved when the site was rebuilt. The home page links to everything else.</p>
+    <p class="mx-auto mt-3 max-w-md text-[15px] text-muted" lang="id">Halaman ini tidak ada. <a class="text-accent underline underline-offset-4" href="/id/">Buka beranda bahasa Indonesia</a>.</p>
     <a href="/" class="mt-8 inline-flex h-12 items-center rounded-full bg-accent px-6 font-medium text-on-accent hover:bg-ink hover:text-paper">Go to the home page</a>
   </section>
 </Base>

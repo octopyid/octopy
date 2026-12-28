@@ -1,12 +1,15 @@
 ---
 import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
+import { ui, type Lang } from "../i18n";
 
 type Shot = CollectionEntry<"products">["data"]["gallery"][number];
 interface Props {
   shots: Shot[];
+  lang?: Lang;
 }
-const { shots } = Astro.props;
+const { shots, lang = "en" } = Astro.props;
+const t = ui[lang];
 const phones = shots.every((shot) => shot.kind === "phone");
 const desktopWidths = [800, 1200, 2000];
 const phoneWidths = [240, 480];
@@ -21,7 +24,7 @@ const phoneWidths = [240, 480];
             <button
               type="button"
               class:list={["block w-full cursor-zoom-in overflow-hidden", phone ? "mx-auto max-w-[240px]" : "rounded-xl border border-line bg-surface"]}
-              aria-label={`Open larger: ${shot.alt}`}
+              aria-label={`${t.openLarger}: ${shot.alt}`}
               data-full-light={shot.image.src}
               data-full-dark={shot.dark?.src}
               data-alt={shot.alt}
@@ -51,7 +54,7 @@ const phoneWidths = [240, 480];
             <div class="mx-auto max-w-[240px] rounded-[28px] border border-line bg-paper p-2.5">
               <div class="relative grid aspect-[9/19] place-items-center rounded-[20px] bg-surface px-4 text-center">
                 <span class="absolute top-2.5 left-1/2 h-1.5 w-12 -translate-x-1/2 rounded-full bg-line" aria-hidden="true" />
-                <span class="text-[13px] text-muted">Screenshot coming soon</span>
+                <span class="text-[13px] text-muted">{t.soon}</span>
               </div>
             </div>
           ) : (
@@ -62,7 +65,7 @@ const phoneWidths = [240, 480];
                 <span class="size-2.5 rounded-full border border-line" />
               </div>
               <div class="grid aspect-[16/10] place-items-center bg-surface px-6 text-center">
-                <span class="text-[14px] text-muted">Screenshot coming soon</span>
+                <span class="text-[14px] text-muted">{t.soon}</span>
               </div>
             </div>
           )}
@@ -77,7 +80,7 @@ const phoneWidths = [240, 480];
   <dialog data-lightbox class="m-auto max-h-[92vh] w-[min(1200px,94vw)] rounded-2xl border border-line bg-paper p-0 text-ink backdrop:bg-black/70">
     <div class="flex items-center justify-between gap-4 border-b border-line px-5 py-2">
       <p class="truncate text-[14px] text-muted" data-lightbox-caption></p>
-      <button type="button" class="grid size-11 shrink-0 place-items-center rounded-full border border-line hover:border-ink" data-lightbox-close aria-label="Close">
+      <button type="button" class="grid size-11 shrink-0 place-items-center rounded-full border border-line hover:border-ink" data-lightbox-close aria-label={t.close}>
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" /></svg>
       </button>
     </div>

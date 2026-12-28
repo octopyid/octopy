@@ -30,7 +30,9 @@ npm run build    # static site in dist/
 | `src/content/work/` | Client project pages under `/work` |
 | `src/data/repos.ts` | Repositories that get an open-source page |
 | `src/data/clients.ts` | Clients on the home page |
-| `src/data/site.ts` | Email, links and the main menu |
+| `src/data/site.ts` | Email and links |
+| `src/i18n/` | Indonesian version: shared strings, home page and page templates |
+| `src/views/` | Page templates shared by the English and Indonesian routes |
 | `src/styles/global.css` | Theme colors, fonts and long-form text styles |
 | `src/assets/` | Images that Astro resizes at build time |
 | `public/` | Favicons, web manifest and the link preview image |
@@ -174,3 +176,17 @@ every entry without an image. To replace one:
 `kind: phone` makes an entry a phone screen. Astro resizes the images at build
 time, they load lazily, and a click opens a larger view. Product pages work the
 same way, with images under `src/assets/products/<product>/`.
+
+## Languages
+
+English is the default at `/`; Indonesian lives under `/id/` for the home,
+work and product pages. Blog posts and open-source pages are English only and
+are marked as such in the Indonesian menu.
+
+- Home page text: `src/i18n/home.ts`, one block per language.
+- Work and product pages: the English fields at the top of each Markdown file,
+  and an `id:` block with the Indonesian text. A field left out of `id:` falls
+  back to English. Gallery captions in `id.gallery` match the English entries
+  by position.
+- Each page sets its `hreflang` alternates; the sitemap (`/sitemap.xml`) links
+  the two versions of a page to each other.

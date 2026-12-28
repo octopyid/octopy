@@ -2,7 +2,14 @@
 // The home page groups them by sector, in the order of `sectors`, and lists
 // each group by the year the work started, newest first.
 
+import type { Lang } from "../i18n";
+
 export const sectors = ["Government", "Public services and education", "Private sector"] as const;
+
+export const sectorLabels: Record<Lang, Record<(typeof sectors)[number], string>> = {
+  en: { Government: "Government", "Public services and education": "Public services and education", "Private sector": "Private sector" },
+  id: { Government: "Pemerintah", "Public services and education": "Layanan publik dan pendidikan", "Private sector": "Swasta" },
+};
 
 export type Client = {
   name: string;
@@ -18,6 +25,8 @@ export type Client = {
   url?: string;
   /** File name in src/content/work, when the project has its own page. */
   caseStudy?: string;
+  /** Indonesian text for `about` and `work`. */
+  id: { about: string; work: string };
 };
 
 export const clients: Client[] = [
@@ -30,6 +39,7 @@ export const clients: Client[] = [
     work: "SIOPEN procurement marketplace, also run for Balangan Regency",
     url: "https://siopen.hulusungaiselatankab.go.id",
     caseStudy: "siopen",
+    id: { about: "Unit pengadaan, Kabupaten Hulu Sungai Selatan", work: "Marketplace pengadaan SIOPEN, juga dijalankan untuk Kabupaten Balangan" },
   },
   {
     name: "BAZNAS Kab. Tanah Laut",
@@ -39,6 +49,7 @@ export const clients: Client[] = [
     work: "Official website",
     url: "https://baznastanahlaut.or.id",
     caseStudy: "baznas-tanah-laut",
+    id: { about: "Badan amil zakat, Kabupaten Tanah Laut", work: "Situs web resmi" },
   },
   {
     name: "PDAM Intan Banjar",
@@ -49,6 +60,7 @@ export const clients: Client[] = [
     work: "Customer app backend, servers and mail",
     url: "https://www.intanbanjar.id/",
     caseStudy: "pdam-intan-banjar",
+    id: { about: "Perusahaan air minum daerah", work: "Backend aplikasi pelanggan, server dan email" },
   },
   {
     name: "STAI Muhajirin",
@@ -58,6 +70,7 @@ export const clients: Client[] = [
     work: "Campus website, online admissions and academic system",
     url: "https://staimuhajirin.ac.id/",
     caseStudy: "stai-muhajirin",
+    id: { about: "Sekolah tinggi agama Islam", work: "Situs kampus, PMB online dan SIAKAD" },
   },
   {
     name: "RPM Banjarbaru",
@@ -65,6 +78,7 @@ export const clients: Client[] = [
     about: "Workshop",
     from: 2025,
     work: "Workshop management system",
+    id: { about: "Bengkel", work: "Sistem manajemen bengkel" },
   },
   {
     name: "Geo Mine Energy",
@@ -72,12 +86,13 @@ export const clients: Client[] = [
     about: "Mining company",
     from: 2020,
     work: "Company website",
+    id: { about: "Perusahaan tambang", work: "Situs web perusahaan" },
   },
 ];
 
 /** "2021–present", "2022–2023" or "2026". */
-export function yearsOf(client: Client): string {
-  if (client.ongoing) return `${client.from}–present`;
+export function yearsOf(client: Client, lang: Lang = "en"): string {
+  if (client.ongoing) return `${client.from}–${lang === "id" ? "sekarang" : "present"}`;
   if (client.to && client.to !== client.from) return `${client.from}–${client.to}`;
   return String(client.from);
 }

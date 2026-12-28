@@ -1,12 +1,21 @@
 ---
+import { ui, type Lang } from "../i18n";
+
+interface Props {
+  lang?: Lang;
+}
+const { lang = "en" } = Astro.props;
+const labels = ui[lang].themeTo;
 // Switches between light and dark. Picking the theme the system already uses
 // clears the saved choice, so the page goes back to following the system.
 ---
 <button
   type="button"
   data-theme-toggle
+  data-label-dark={labels.dark}
+  data-label-light={labels.light}
   class="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full border border-line text-ink hover:border-ink print:hidden"
-  aria-label="Switch to dark theme"
+  aria-label={labels.dark}
 >
   <svg class="theme-icon-moon size-[18px]" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
     <path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7Z" stroke-linejoin="round" />
@@ -33,7 +42,8 @@
   function label() {
     const next = root.dataset.theme === "dark" ? "light" : "dark";
     document.querySelectorAll<HTMLButtonElement>("[data-theme-toggle]").forEach((button) => {
-      button.setAttribute("aria-label", `Switch to ${next} theme`);
+      const text = next === "dark" ? button.dataset.labelDark : button.dataset.labelLight;
+      button.setAttribute("aria-label", text ?? `Switch to ${next} theme`);
     });
   }
 
