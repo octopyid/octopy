@@ -156,6 +156,35 @@
 .prose-octopy :where(img):not(:where(.not-prose *)) {
   @apply my-4 inline-block rounded-md;
 }
+/* Screenshots in posts come as a pair of files, *-light and *-dark, written as
+   two images in a row. Only the one that fits the theme shows. An emphasized
+   line right after them in the same paragraph is the caption. */
+.prose-octopy img[src*="-dark."] {
+  display: none;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .prose-octopy img[src*="-light."] {
+    display: none;
+  }
+  :root:not([data-theme="light"]) .prose-octopy img[src*="-dark."] {
+    display: inline-block;
+  }
+}
+:root[data-theme="dark"] .prose-octopy img[src*="-light."] {
+  display: none;
+}
+:root[data-theme="dark"] .prose-octopy img[src*="-dark."] {
+  display: inline-block;
+}
+.prose-octopy p:has(> img) {
+  @apply my-8;
+}
+.prose-octopy p:has(> img) > img {
+  @apply mt-0 mb-2 w-full border border-line;
+}
+.prose-octopy p:has(> img) > em {
+  @apply block text-[14px] leading-snug not-italic text-muted;
+}
 .prose-octopy :where(table):not(:where(.not-prose *)) {
   @apply block overflow-x-auto;
 }
