@@ -1,3 +1,14 @@
+# octopy.dev
+
+The Octopy website: Astro + Tailwind 4, static. Read `README.md` for the layout
+of the repository and `DESIGN.md` for the design direction.
+
+- Code, comments, docs and commits in English. Conventional commits.
+- Octopy is run by one person, Supian. Never invent people, clients, numbers or
+  testimonials. Octopy is not a legal entity: never write "PT".
+- `main` auto-deploys to octopy.dev on push.
+- Run `npm run check` and `npm run build` before pushing.
+
 <!-- antislop:start -->
 ## antislop
 For UI, copy, people, mobile layout, or code comments work, read these installed skill files directly (use these paths even if a same-named global skill exists):
